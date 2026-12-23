@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://framespringstudio.github.io/k53/sitemap.xml
