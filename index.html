@@ -65,6 +65,10 @@ p{margin:0}
 .proof img{box-shadow:0 1px 2px rgba(21,33,59,.12),0 8px 24px -10px rgba(21,33,59,.35)}
 
 /* header */
+.launch{background:var(--gold);color:var(--navy);font:600 .92rem/1.35 var(--body);text-align:center;padding:9px 16px}
+.launch a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.deal{display:inline-block;width:fit-content;margin-top:10px;background:var(--gold);color:var(--navy);font:600 .85rem/1.3 var(--body);padding:6px 10px;border-radius:4px}
+.ldeal{display:block}
 header{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{font:800 1.3rem/1 var(--disp);letter-spacing:-.03em;text-decoration:none}
@@ -224,6 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 
+<div class="launch ldeal" id="launchBar">Website launch deal until 31 December: <a href="#shop">60% off all printables</a> and your <a href="#business">first month of page management for R500</a>.</div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">Frame<b>Spring</b> Studio</a>
@@ -330,6 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="plan">
           <div class="amt">R1,000 <small data-t="pm">a month</small></div>
           <p class="small" style="margin-top:6px">About US$60 a month for international clients.</p>
+          <span class="deal ldeal">Launch deal: your first month R500 if you start by 31 December</span>
           <ul>
             <li data-t="b1">4 designed posts a month for Facebook and Instagram</li>
             <li data-t="b2">Captions written for you, in your voice</li>
@@ -574,6 +580,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div>
         <h2>Printables</h2>
         <p class="lede">Instant downloads, bought from all over the world. Print at home or at a print shop.</p>
+        <span class="deal ldeal">Launch sale: 60% off everything here until 31 December. Sale prices show on each product page.</span>
       </div>
       <a class="btn btn-line" href="https://payhip.com/FrameSpringStudio">See all 20+ in the shop</a>
     </div>
@@ -729,5 +736,6 @@ lb.addEventListener('click',e=>{if(e.target!==li)close()});document.addEventList
 document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input');const set=()=>b.style.setProperty('--pos',r.value+'%');r.addEventListener('input',set);set();});
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b9641209a99245ac91d2b0f074dc37a7"}'></script><!-- End Cloudflare Web Analytics -->
+<script>try{if(Date.now()>Date.parse('2027-01-01T00:00:00+02:00'))document.querySelectorAll('.ldeal').forEach(e=>e.remove())}catch(e){}</script>
 </body>
 </html>
