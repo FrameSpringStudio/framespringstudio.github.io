@@ -1,171 +1,733 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FrameSpring Studio · Design, printables and digital services</title>
-<meta name="description" content="FrameSpring Studio, East London, South Africa: social media posts for businesses, CV design, printables, colouring books, a free CV builder, K53 practice and datasets.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameSpring Studio: Facebook pages, CVs and printables from East London</title>
+<meta name="claude:search" content="Preview of the FrameSpring Studio website: a small design studio homepage with a Facebook page plan, a CV before-and-after slider, photo colouring books, printables and datasets. Navy and gold, bold grotesque type, print crop marks.">
+<meta name="description" content="A small design studio in East London, South Africa. Facebook page management for local businesses from R1,000 a month, CVs that get read, a free CV builder, and printables sold worldwide.">
 <meta property="og:title" content="FrameSpring Studio">
-<meta property="og:description" content="Design, printables and digital services from East London, South Africa.">
-<meta property="og:image" content="cv1.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:description" content="Facebook pages for local businesses, CVs that get read, and printables people buy from all over the world.">
+<meta property="og:image" content="https://framespringstudio.co.za/og.jpg">
+<meta property="og:url" content="https://framespringstudio.co.za/">
+<meta name="theme-color" content="#15213B">
+<link rel="canonical" href="https://framespringstudio.co.za/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--navy:#13223f;--cream:#f5efe6;--amber:#e8a33d;--teal:#17706b;--ink:#1c2433;--muted:#5d6676;--card:#fffdf9;--line:#e6dccb}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+@font-face{font-family:"Display";src:url(display.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Figtree";src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --paper:#F7F7F4; --ink:#15213B; --ink-2:#3B4660; --muted:#5D6678;
+  --gold:#F0A830; --gold-deep:#B9760B; --teal:#0F6E78; --line:#D8DBD2; --white:#fff;
+  --disp:"Display",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;background:rgba(19,34,63,.96);backdrop-filter:blur(6px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-family:Fraunces,serif;font-weight:800;font-size:22px;color:#fff;text-decoration:none}.logo span{color:var(--amber)}
-nav a{color:#dfe6f2;text-decoration:none;font-size:14px;font-weight:600;margin-left:20px}nav a:hover{color:var(--amber)}
-@media(max-width:760px){nav{display:none}}
-.hero{background:var(--navy);color:#fff;padding:70px 0 80px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stack{display:none}}
-.kicker{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.06em;padding:6px 12px;border-radius:8px}
-h1{font-family:Fraunces,serif;font-size:clamp(36px,5vw,58px);line-height:1.05;margin:18px 0}
-h1 em{font-style:normal;color:var(--amber)}
-.hero p{color:#c9d3e3;font-size:18px;max-width:540px}
-.btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;font-size:15px}
-.btn.a{background:var(--amber);color:var(--navy)}.btn.o{border:2px solid #ffffff55;color:#fff}.btn.t{background:var(--teal);color:#fff}
-.stack{position:relative;height:420px}.stack img{position:absolute;width:250px;border-radius:8px;box-shadow:0 25px 50px #0008}
-section{padding:70px 0}
-h2{font-family:Fraunces,serif;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-bottom:10px}
-.lead{color:var(--muted);max-width:640px;margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #13223f1f}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee6d8}
-.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:16px;line-height:1.3}
-.card p{font-size:14px;color:var(--muted)}
-.price{margin-top:auto;font-weight:700;color:var(--teal)}
-.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#13223f12;color:var(--navy);padding:3px 8px;border-radius:6px}
-.svc{background:#fff}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--navy);color:#fff;border-radius:24px;padding:40px;margin-bottom:26px}
-.feature p{color:#c9d3e3}.feature img{width:100%;border-radius:14px}
-@media(max-width:860px){.feature{grid-template-columns:1fr}}
-.stat{font-family:Fraunces,serif;font-size:44px;color:var(--amber);line-height:1}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.filters button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:30px;font:600 14px Inter;cursor:pointer}
-.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.contact{background:var(--navy);color:#fff;text-align:center}
-.contact p{color:#c9d3e3}
-footer{background:#0c1629;color:#8d99ae;font-size:13px;padding:26px 0;text-align:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;margin:0;line-height:1.05}
+h2{font-size:clamp(2rem,4.4vw,3.25rem);font-weight:750}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lede{font-size:1.18rem;color:var(--ink-2);max-width:36em;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font:700 1rem/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#F5BA55}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#22305A}
+.btn-line{border-color:currentColor}
+.btn-line:hover{background:rgba(21,33,59,.06)}
+.price{font-family:var(--disp);font-weight:750;font-size:1.15rem}
+.small{font-size:.9rem;color:var(--muted)}
+.zar{font:500 .78em var(--body);opacity:.7;margin-left:.3em;letter-spacing:0;white-space:nowrap}
+
+/* crop marks: the print-shop device used on real work samples */
+.proof{position:relative;padding:14px}
+.proof::before,.proof::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+   linear-gradient(var(--ink),var(--ink)) left 14px top 0/1px 10px,
+   linear-gradient(var(--ink),var(--ink)) left 0 top 14px/10px 1px,
+   linear-gradient(var(--ink),var(--ink)) right 14px top 0/1px 10px,
+   linear-gradient(var(--ink),var(--ink)) right 0 top 14px/10px 1px;
+  background-repeat:no-repeat;opacity:.55}
+.proof::after{background:
+   linear-gradient(var(--ink),var(--ink)) left 14px bottom 0/1px 10px,
+   linear-gradient(var(--ink),var(--ink)) left 0 bottom 14px/10px 1px,
+   linear-gradient(var(--ink),var(--ink)) right 14px bottom 0/1px 10px,
+   linear-gradient(var(--ink),var(--ink)) right 0 bottom 14px/10px 1px;background-repeat:no-repeat}
+.on-ink .proof::before,.on-ink .proof::after{filter:invert(1)}
+.proof img{box-shadow:0 1px 2px rgba(21,33,59,.12),0 8px 24px -10px rgba(21,33,59,.35)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font:800 1.3rem/1 var(--disp);letter-spacing:-.03em;text-decoration:none}
+.logo b{color:var(--gold-deep);font-weight:800}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.97rem}
+.nav ul a:hover{color:var(--teal)}
+.nav .btn{padding:10px 18px;font-size:.92rem}
+.nav-r{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:10px;flex-direction:column;justify-content:center;gap:5px}
+.menu-btn span{display:block;height:2.5px;border-radius:2px;background:var(--ink)}
+.mnav{display:grid;padding:6px 24px 18px;border-top:1px solid var(--line);background:var(--paper)}
+.mnav[hidden]{display:none}
+.mnav a{padding:13px 0;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav a:last-child{border-bottom:0}
+@media (max-width:860px){.nav ul{display:none}.menu-btn{display:flex}}
+@media (min-width:861px){.mnav{display:none!important}}
+@media (max-width:480px){.nav-r .btn{display:none}}
+.opt .zar{display:block;text-align:right;margin:2px 0 0}
+
+/* hero */
+.hero{padding:64px 0 40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6vw,4.7rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero .lede{font-size:1.25rem}
+.where{display:inline-block;font-weight:700;font-size:.95rem;color:var(--teal);margin-bottom:22px}
+.pile{position:relative;height:540px}
+.pile figure{position:absolute;margin:0;background:#fff}
+.pile .a{width:46%;left:2%;top:6%;transform:rotate(-5deg);z-index:2}
+.pile .b{width:40%;left:44%;top:0;transform:rotate(4deg);z-index:1}
+.pile .c{width:36%;left:30%;top:42%;transform:rotate(-1.5deg);z-index:3}
+.pile .d{width:42%;left:58%;top:50%;transform:rotate(6deg);z-index:2}
+.pile figcaption{position:absolute;left:14px;bottom:-30px;font-size:.82rem;font-weight:600;color:var(--muted);white-space:nowrap}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.pile{height:min(92vw,480px);margin:0 6px}.pile figcaption{display:none}}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.door{padding:26px 26px 28px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.door+.door{border-left:1px solid var(--line)}
+.door strong{font:750 1.45rem/1.15 var(--disp);letter-spacing:-.015em}
+.door span{color:var(--muted)}
+.door em{font-style:normal;font-weight:700;color:var(--teal);margin-top:auto}
+.door:hover{background:#fff}
+.door:hover em{text-decoration:underline}
+@media (max-width:760px){.doors{grid-template-columns:1fr}.door+.door{border-left:0;border-top:1px solid var(--line)}}
+
+section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+
+/* business */
+.on-ink{background:var(--ink);color:var(--paper)}
+.on-ink .lede,.on-ink .small{color:#C7CCDA}
+.biz-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.plan{border:1px solid rgba(247,247,244,.25);border-radius:14px;padding:30px;margin-top:34px}
+.plan .amt{font:800 3.4rem/1 var(--disp);letter-spacing:-.03em}
+.plan .amt small{font:600 1.05rem var(--body);color:#C7CCDA;letter-spacing:0}
+.lang{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}.lang button{font:700 .88rem var(--body);padding:8px 14px;border-radius:999px;border:1.5px solid rgba(247,247,244,.35);background:transparent;color:var(--paper);cursor:pointer}.lang button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.calc{margin:0 0 24px;padding:18px 20px;border-radius:12px;background:rgba(247,247,244,.06)}
+.calc label{display:flex;justify-content:space-between;font-weight:700}
+.calc b{font:800 1.3rem var(--disp);color:var(--gold)}
+.calc input{width:100%;accent-color:var(--gold);margin:12px 0 10px;height:28px}
+.calc-out{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.calc-total{font:800 1.8rem/1 var(--disp)}
+.plan ul{margin:22px 0 26px;padding:0;list-style:none;display:grid;gap:10px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:14px;height:8px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg) translateY(-4px)}
+.result{display:flex;gap:24px;align-items:center;margin-top:40px;padding:26px 28px;border-radius:14px;background:rgba(240,168,48,.1);border:1px solid rgba(240,168,48,.35);font-size:1.1rem}
+.result .x{font:800 4.4rem/1 var(--disp);color:var(--gold);letter-spacing:-.04em}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.posts .proof:nth-child(2){margin-top:46px}
+.posts .proof:nth-child(3){margin-top:18px}
+.oneoffs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.oneoff{display:block;text-decoration:none;padding:20px 22px;border:1px solid rgba(247,247,244,.22);border-radius:12px}
+.oneoff:hover{border-color:var(--gold)}
+.oneoff h3{font-size:1.12rem;margin-bottom:6px}
+.oneoff .price{display:block;margin-top:12px;color:var(--gold)}
+@media (max-width:900px){.biz-grid{grid-template-columns:1fr}.oneoffs{grid-template-columns:1fr}}
+
+/* cv */
+.cv-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
+.ba{position:relative;max-width:520px;margin:0 auto;user-select:none}
+.ba-frame{position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(21,33,59,.12),0 14px 40px -16px rgba(21,33,59,.45)}
+.ba-frame img{width:100%;height:auto}
+.ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:var(--gold);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:var(--pos,50%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--gold);display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ba-knob::before{content:"";width:18px;height:10px;border-left:6px solid var(--ink);border-right:6px solid var(--ink);box-sizing:border-box;clip-path:polygon(0 50%,40% 0,40% 100%,0 50%,100% 50%,60% 0,60% 100%,100% 50%)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible ~ .ba-knob{outline:3px solid var(--ink);outline-offset:3px}
+.ba-tags{display:flex;justify-content:space-between;margin-top:12px;font-weight:700;font-size:.9rem}
+.ba-tags span:last-child{color:var(--teal)}
+.cv-options{display:grid;gap:14px;margin-top:30px}
+.opt{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none}
+.opt:hover{border-color:var(--ink)}
+.opt h3{font-size:1.15rem}
+.opt p{grid-column:1;color:var(--muted);font-size:.97rem}
+.opt .price{grid-row:1/3;grid-column:2}
+.opt.free{border-color:var(--teal);border-width:2px}
+.opt.free .price{color:var(--teal)}
+@media (max-width:900px){.cv-grid{grid-template-columns:1fr;gap:40px}.cv-grid>div:first-child{order:2}}
+
+/* gift */
+.gift{background:#EDEFE8}
+.gift-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.gift-pics{display:grid;grid-template-columns:.62fr 1fr;gap:18px;align-items:center}
+.steps{margin:28px 0 30px;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline}
+.steps li::before{content:counter(s);font:800 1rem/34px var(--disp);width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+@media (max-width:900px){.gift-grid{grid-template-columns:1fr}}
+
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.item{text-decoration:none;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item:hover{border-color:var(--ink)}
+.item .im{background:#EEF0EA;overflow:hidden}
+.item img{width:100%;height:100%;object-fit:cover}
+.item .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item p{color:var(--muted);font-size:.95rem}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.item .go{font-weight:700;color:var(--teal);font-size:.95rem}
+.i-wide{grid-column:span 7}.i-tall{grid-column:span 5;grid-row:span 2}
+.i-third{grid-column:span 4}
+.i-wide .im{aspect-ratio:16/10}.i-third .im{aspect-ratio:4/3}
+.i-tall .im{flex:1;min-height:300px;position:relative}.i-tall .im img{position:absolute;inset:0}
+@media (max-width:900px){.shop{grid-template-columns:1fr 1fr}.i-wide,.i-tall,.i-third{grid-column:span 2;grid-row:auto}.i-tall .im{aspect-ratio:4/5;flex:none}}
+@media (min-width:600px) and (max-width:900px){.i-third{grid-column:span 1}}
+
+/* free + data */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tool{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;padding:20px;border:2px solid var(--ink);border-radius:14px;text-decoration:none;background:#fff}
+.tool:hover{background:#FFFCF4}
+.tool img{border-radius:8px;aspect-ratio:1;object-fit:cover}
+.tool .go{font-weight:700;color:var(--teal);display:block;margin-top:10px}
+@media (max-width:760px){.tools{grid-template-columns:1fr}.tool{grid-template-columns:96px 1fr}}
+.data{border-top:1px solid var(--line)}
+.data-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.data-list a{padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.data-list a+a{border-left:1px solid var(--line)}
+.data-list a:hover{background:#FAFAF6}
+.data-list .best{background:var(--ink);color:var(--paper)}
+.data-list .best:hover{background:#1E2C50}
+.data-list .best p{color:#C7CCDA}
+.data-list p{font-size:.93rem;color:var(--muted)}
+.data-list .price{margin-top:auto}
+@media (max-width:900px){.data-list{grid-template-columns:1fr 1fr}.data-list a:nth-child(3){border-left:0}.data-list a:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.data-list{grid-template-columns:1fr}.data-list a+a{border-left:0;border-top:1px solid var(--line)}}
+
+/* contact */
+.contact{text-align:left}
+.contact h2{font-size:clamp(2.4rem,6vw,4.5rem);max-width:14ch}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.contact .on-ink-line{border-color:rgba(247,247,244,.6);color:var(--paper)}
+@media (max-width:700px){section{padding:64px 0}.floor{padding-top:56px}.nav .btn{padding:9px 14px;font-size:.86rem}.logo{font-size:1.12rem}.doors{margin-top:44px}}
+footer{padding:28px 0;font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#">Frame<span>Spring</span> Studio</a>
-<nav><a href="#services">Services</a><a href="#free">Free tools</a><a href="#shop">Shop</a><a href="#data">Data</a><a href="#contact">Contact</a></nav></div></header>
 
-<div class="hero"><div class="wrap">
-<div><span class="kicker">EAST LONDON · SOUTH AFRICA</span>
-<h1>Design that gets you <em>noticed</em>.</h1>
-<p>Social media posts for local businesses, professional CVs, printables, personalised colouring books and handy free tools, all from one small studio.</p>
-<div class="btns"><a class="btn a" href="#services">See our services</a><a class="btn o" href="#shop">Browse the shop</a><a class="btn t" href="https://framespring-studio.onrender.com/cv-start?utm_source=site">Free CV builder</a></div></div>
-<div class="stack"><img src="cv2.jpg" alt="Professional CV design example" style="left:20px;top:40px;transform:rotate(-8deg)"><img src="cv3.jpg" alt="CV design with photo example" style="left:230px;top:50px;transform:rotate(7deg)"><img src="cv1.jpg" alt="Graduate CV design example" style="left:125px;top:10px;z-index:2"></div>
-</div></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Frame<b>Spring</b> Studio</a>
+    <ul>
+      <li><a href="#business">For business</a></li>
+      <li><a href="#cv">CVs</a></li>
+      <li><a href="#try">Try it</a></li>
+      <li><a href="#gift">Colouring gifts</a></li>
+      <li><a href="#shop">Printables</a></li>
+      <li><a href="#free">Free tools</a></li>
+      <li><a href="#guides">Guides</a></li>
+    </ul>
+    <span class="nav-r"><a class="btn btn-ink" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20to%20chat%20about%20design%20work.">WhatsApp us</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button></span>
+  </div>
+  <nav id="mnav" class="mnav" aria-label="Sections" hidden>
+    <a href="#business">For business</a><a href="#cv">CVs</a><a href="#try">Try it with your photo</a><a href="#gift">Colouring gifts</a><a href="#shop">Printables</a><a href="#free">Free tools</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<section id="services" class="svc"><div class="wrap">
-<h2>Done-for-you services</h2>
-<p class="lead">Tell us what you need, send your photos or details, and we deliver ready-to-use files.</p>
-<div class="feature">
-<div><span class="kicker">FOR LOCAL BUSINESSES</span><h2 style="margin-top:14px">Facebook page management</h2>
-<p>We design and write 4 posts a month in your brand colours, from <b style="color:#fff">R1,000 a month</b> (extra posts R250). Meet the Team posts work especially well: for one East London client, staff posts got about <b style="color:#fff">4 times the views</b> of their normal posts.</p>
-<div class="btns"><a class="btn a" href="mailto:framespringstudio@gmail.com?subject=Facebook%20page%20management">Ask about your page</a></div></div>
-<div style="text-align:center"><div class="stat">4×</div><p>more views on staff introduction posts</p></div>
-</div>
-<div class="grid" id="services-grid"></div>
-</div></section>
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="where">A small design studio in East London, South Africa</span>
+        <h1>We design the things you post, print and hand over.</h1>
+        <p class="lede">Facebook pages that keep local businesses busy, CVs that get read, and printables people buy from all over the world.</p>
+        <p style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-gold" href="#business">See the R1,000 page plan</a>
+          <a class="btn btn-line" href="https://framespring-studio.onrender.com/cv-start?utm_source=site">Make a free CV</a>
+        </p>
+      </div>
+      <div class="pile" aria-label="Examples of our work">
+        <figure class="proof a"><img src="cv-after.webp" alt="A redesigned CV for a retail supervisor" width="760" height="1075"><figcaption>CV redesign</figcaption></figure>
+        <figure class="proof b"><img src="post-3.webp" alt="A Facebook post for a bakery's party platter" width="560" height="700"></figure>
+        <figure class="proof c"><img src="colour-couple.webp" alt="A photo of a couple turned into a colouring page" width="640" height="960"><figcaption>Photo to colouring page</figcaption></figure>
+        <figure class="proof d"><img src="signs-sa.webp" alt="First and last day of school signs" width="900" height="675"></figure>
+      </div>
+    </div>
 
-<section id="free"><div class="wrap">
-<h2>Free tools</h2>
-<p class="lead">Built by us, free to use.</p>
-<div class="grid">
-<a class="card" href="https://framespring-studio.onrender.com/cv-start?utm_source=site"><img src="cv1.jpg" alt="Free CV builder" style="object-position:top"><div class="b"><span class="tag">Free</span><h3>Free CV builder</h3><p>Build a clean CV on your phone in 5 minutes and download it as PDF or Word. Professional designs from R29.</p><span class="price">Start your CV →</span></div></a>
-<a class="card" href="https://k53-practice.netlify.app/?utm_source=framespring-site"><img src="k53.jpg" alt="K53 practice site"><div class="b"><span class="tag">Free</span><h3>K53 learner's licence practice</h3><p>601 official South African road signs, 238 practice questions and a timed mock test, in English and Afrikaans.</p><span class="price">Practise now →</span></div></a>
-</div></div></section>
+    <nav class="doors" aria-label="Choose what you're here for">
+      <a class="door" href="#business"><strong>I run a business</strong><span>Four designed posts a month, written and scheduled for you.</span><em>Facebook page plan</em></a>
+      <a class="door" href="#cv"><strong>I need a CV</strong><span>Build one free, or have us design it from R29.</span><em>CV options</em></a>
+      <a class="door" href="#shop"><strong>I'm shopping for printables</strong><span>Wall art, school signs, colouring and activity packs.</span><em>Browse printables</em></a>
+    </nav>
+  </div>
+</section>
 
-<section id="shop" class="svc"><div class="wrap">
-<h2>Shop: instant downloads</h2>
-<p class="lead">Printables, wall art, colouring books and more. Prices in US dollars, paid securely through Payhip.</p>
-<div class="filters" id="filters"></div>
-<div class="grid" id="shop-grid"></div>
-<div class="btns" style="justify-content:center"><a class="btn t" href="https://payhip.com/FrameSpringStudio">See the full shop on Payhip</a></div>
-</div></section>
+<section class="floor" aria-labelledby="floor-h">
+  <style>
+  .floor{padding:80px 0 0}
+  .floor-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+  .floor h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+  .floor-box{border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+  .floor-svg{display:block;width:100%;height:auto}
+  .floor-steps{margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:#C7CCDA;font-size:.92rem}
+  .floor-steps li{list-style:none;padding:14px 18px;border-top:1px solid #24345A}
+  .floor-steps li+li{border-left:1px solid #24345A}
+  .floor-steps b{display:block;color:var(--paper);font-family:var(--disp);font-size:1.02rem}
+  @media (max-width:700px){.floor-steps{grid-template-columns:1fr 1fr}.floor-steps li:nth-child(3){border-left:0}}
+  .belt{animation:belt 1.2s linear infinite}
+  @keyframes belt{to{transform:translateX(40px)}}
+  .sheet{animation:sheet 16s linear infinite}
+  @keyframes sheet{from{transform:translateX(0)}to{transform:translateX(1200px)}}
+  .bot{animation:bob 2.4s steps(2) infinite}.b1{animation-delay:-.6s}.b2{animation-delay:-1.2s}.b3{animation-delay:-1.8s}
+  @keyframes bob{50%{transform:translateY(-3px)}}
+  .arm{transform-box:fill-box;transform-origin:left center;animation:arm .9s steps(3) infinite alternate}
+  @keyframes arm{to{transform:rotate(-14deg)}}
+  .eye{animation:blink 4s steps(1) infinite}@keyframes blink{96%{opacity:.1}}
+  .led{animation:led 1.6s steps(1) infinite}@keyframes led{50%{opacity:.35}}
+  .scan{animation:scan 2.2s linear infinite}@keyframes scan{to{transform:translateY(39px)}}
+  .ln{transform-box:fill-box;transform-origin:left;animation:type 3s steps(4) infinite}.l1{animation-delay:.3s}.l2{animation-delay:.6s}.l3{animation-delay:.9s}.l4{animation-delay:1.2s}
+  @keyframes type{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+  .hl{transform-box:fill-box;transform-origin:left;animation:type 2.6s steps(5) infinite}
+  .tick{animation:tk 4s steps(1) infinite}.t2{animation-delay:1s}.t3{animation-delay:2s}.t4{animation-delay:3s}
+  @keyframes tk{0%{opacity:0}25%,100%{opacity:1}}
+  .floor-pan{overflow:hidden}
+  @media (max-width:700px){.floor-svg{width:230%;max-width:none;animation:pan 22s ease-in-out infinite alternate}}
+  @keyframes pan{0%,8%{transform:translateX(0)}92%,100%{transform:translateX(-56.5%)}}
+  @media (prefers-reduced-motion:reduce){.floor-svg,.floor-svg *{animation:none!important}.floor-pan{overflow-x:auto}}
+  </style>
+  <div class="wrap">
+    <div class="floor-top"><h2 id="floor-h">Inside the studio</h2><p class="small" style="max-width:34em">Every job moves through the same four stations, and a person checks each one before it reaches you. <span id="clock" style="white-space:nowrap"></span></p></div>
+    <div class="floor-box">
+      <div class="floor-pan"><svg class="floor-svg" viewBox="0 0 1200 360" role="img" aria-labelledby="floor-t" shape-rendering="crispEdges"><title id="floor-t">Four studio bots at their desks: one turns a photo into line art, one lays out a CV, one designs a social post, one schedules it. Finished sheets move along a belt to the outbox.</title><rect width="1200" height="360" fill="#15213B"/><rect x="0" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="40" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="80" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="120" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="160" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="200" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="240" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="280" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="320" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="360" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="400" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="440" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="480" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="520" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="560" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="600" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="640" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="680" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="720" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="760" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="800" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="840" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="880" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="920" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="960" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="1000" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="1040" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="1080" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="1120" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="1160" y="0" width="1" height="250" fill="#1E2C4D"/><rect x="0" y="0" width="1200" height="1" fill="#1E2C4D"/><rect x="0" y="40" width="1200" height="1" fill="#1E2C4D"/><rect x="0" y="80" width="1200" height="1" fill="#1E2C4D"/><rect x="0" y="120" width="1200" height="1" fill="#1E2C4D"/><rect x="0" y="160" width="1200" height="1" fill="#1E2C4D"/><rect x="0" y="200" width="1200" height="1" fill="#1E2C4D"/><rect x="0" y="240" width="1200" height="1" fill="#1E2C4D"/><rect y="250" width="1200" height="110" fill="#101A30"/><rect x="0" y="290" width="1200" height="22" fill="#2A3656"/><g class="belt"><rect x="-40" y="298" width="18" height="6" fill="#3E4C72"/><rect x="0" y="298" width="18" height="6" fill="#3E4C72"/><rect x="40" y="298" width="18" height="6" fill="#3E4C72"/><rect x="80" y="298" width="18" height="6" fill="#3E4C72"/><rect x="120" y="298" width="18" height="6" fill="#3E4C72"/><rect x="160" y="298" width="18" height="6" fill="#3E4C72"/><rect x="200" y="298" width="18" height="6" fill="#3E4C72"/><rect x="240" y="298" width="18" height="6" fill="#3E4C72"/><rect x="280" y="298" width="18" height="6" fill="#3E4C72"/><rect x="320" y="298" width="18" height="6" fill="#3E4C72"/><rect x="360" y="298" width="18" height="6" fill="#3E4C72"/><rect x="400" y="298" width="18" height="6" fill="#3E4C72"/><rect x="440" y="298" width="18" height="6" fill="#3E4C72"/><rect x="480" y="298" width="18" height="6" fill="#3E4C72"/><rect x="520" y="298" width="18" height="6" fill="#3E4C72"/><rect x="560" y="298" width="18" height="6" fill="#3E4C72"/><rect x="600" y="298" width="18" height="6" fill="#3E4C72"/><rect x="640" y="298" width="18" height="6" fill="#3E4C72"/><rect x="680" y="298" width="18" height="6" fill="#3E4C72"/><rect x="720" y="298" width="18" height="6" fill="#3E4C72"/><rect x="760" y="298" width="18" height="6" fill="#3E4C72"/><rect x="800" y="298" width="18" height="6" fill="#3E4C72"/><rect x="840" y="298" width="18" height="6" fill="#3E4C72"/><rect x="880" y="298" width="18" height="6" fill="#3E4C72"/><rect x="920" y="298" width="18" height="6" fill="#3E4C72"/><rect x="960" y="298" width="18" height="6" fill="#3E4C72"/><rect x="1000" y="298" width="18" height="6" fill="#3E4C72"/><rect x="1040" y="298" width="18" height="6" fill="#3E4C72"/><rect x="1080" y="298" width="18" height="6" fill="#3E4C72"/><rect x="1120" y="298" width="18" height="6" fill="#3E4C72"/><rect x="1160" y="298" width="18" height="6" fill="#3E4C72"/><rect x="1200" y="298" width="18" height="6" fill="#3E4C72"/></g><rect x="0" y="312" width="1200" height="6" fill="#0B1326"/><g class="st st0"><rect x="60" y="196" width="180" height="12" fill="#3A4A72"/><rect x="70" y="208" width="10" height="42" fill="#2A3656"/><rect x="220" y="208" width="10" height="42" fill="#2A3656"/><rect x="140" y="120" width="100" height="66" fill="#0B1326"/><rect x="146" y="126" width="88" height="54" fill="#1B2A4A"/><rect x="184" y="186" width="12" height="10" fill="#0B1326"/><g class="scr"><rect x="150" y="132" width="36" height="42" fill="#F0A830"/><rect x="194" y="132" width="36" height="42" fill="#fff"/><path d="M200 166 l8-14 8 10 6-6 6 10" stroke="#15213B" stroke-width="2" fill="none" shape-rendering="auto"/><rect class="scan" x="194" y="132" width="36" height="3" fill="#F0A830"/></g><g class="bot b0"><rect x="88" y="104" width="4" height="14" fill="#C9D1E3"/><rect class="led" x="86" y="98" width="8" height="8" fill="#F0A830"/><rect x="66" y="118" width="48" height="38" rx="0" fill="#E7EBF3"/><rect x="72" y="126" width="36" height="18" fill="#15213B"/><rect class="eye" x="78" y="131" width="8" height="8" fill="#F0A830"/><rect class="eye" x="94" y="131" width="8" height="8" fill="#F0A830"/><rect x="70" y="158" width="40" height="38" fill="#C9D1E3"/><rect x="78" y="166" width="24" height="6" fill="#F0A830"/><rect class="arm" x="110" y="166" width="34" height="8" fill="#E7EBF3"/></g></g><g class="st st1"><rect x="360" y="196" width="180" height="12" fill="#3A4A72"/><rect x="370" y="208" width="10" height="42" fill="#2A3656"/><rect x="520" y="208" width="10" height="42" fill="#2A3656"/><rect x="440" y="120" width="100" height="66" fill="#0B1326"/><rect x="446" y="126" width="88" height="54" fill="#1B2A4A"/><rect x="484" y="186" width="12" height="10" fill="#0B1326"/><g class="scr"><rect x="470" y="130" width="40" height="46" fill="#fff"/><rect x="470" y="130" width="12" height="46" fill="#15213B"/><rect class="ln l0" x="486" y="136" width="20" height="3" fill="#8892A6"/><rect class="ln l1" x="486" y="144" width="14" height="3" fill="#8892A6"/><rect class="ln l2" x="486" y="152" width="20" height="3" fill="#8892A6"/><rect class="ln l3" x="486" y="160" width="14" height="3" fill="#8892A6"/><rect class="ln l4" x="486" y="168" width="20" height="3" fill="#8892A6"/></g><g class="bot b1"><rect x="388" y="104" width="4" height="14" fill="#C9D1E3"/><rect class="led" x="386" y="98" width="8" height="8" fill="#4FB3BF"/><rect x="366" y="118" width="48" height="38" rx="0" fill="#E7EBF3"/><rect x="372" y="126" width="36" height="18" fill="#15213B"/><rect class="eye" x="378" y="131" width="8" height="8" fill="#4FB3BF"/><rect class="eye" x="394" y="131" width="8" height="8" fill="#4FB3BF"/><rect x="370" y="158" width="40" height="38" fill="#C9D1E3"/><rect x="378" y="166" width="24" height="6" fill="#4FB3BF"/><rect class="arm" x="410" y="166" width="34" height="8" fill="#E7EBF3"/></g></g><g class="st st2"><rect x="660" y="196" width="180" height="12" fill="#3A4A72"/><rect x="670" y="208" width="10" height="42" fill="#2A3656"/><rect x="820" y="208" width="10" height="42" fill="#2A3656"/><rect x="740" y="120" width="100" height="66" fill="#0B1326"/><rect x="746" y="126" width="88" height="54" fill="#1B2A4A"/><rect x="784" y="186" width="12" height="10" fill="#0B1326"/><g class="scr"><rect x="772" y="130" width="36" height="46" fill="#E9785B"/><rect class="hl" x="776" y="136" width="26" height="6" fill="#FBF3E6"/><rect x="776" y="146" width="18" height="6" fill="#FBF3E6"/><rect x="776" y="164" width="14" height="6" fill="#F0A830"/></g><g class="bot b2"><rect x="688" y="104" width="4" height="14" fill="#C9D1E3"/><rect class="led" x="686" y="98" width="8" height="8" fill="#E9785B"/><rect x="666" y="118" width="48" height="38" rx="0" fill="#E7EBF3"/><rect x="672" y="126" width="36" height="18" fill="#15213B"/><rect class="eye" x="678" y="131" width="8" height="8" fill="#E9785B"/><rect class="eye" x="694" y="131" width="8" height="8" fill="#E9785B"/><rect x="670" y="158" width="40" height="38" fill="#C9D1E3"/><rect x="678" y="166" width="24" height="6" fill="#E9785B"/><rect class="arm" x="710" y="166" width="34" height="8" fill="#E7EBF3"/></g></g><g class="st st3"><rect x="960" y="196" width="180" height="12" fill="#3A4A72"/><rect x="970" y="208" width="10" height="42" fill="#2A3656"/><rect x="1120" y="208" width="10" height="42" fill="#2A3656"/><rect x="1040" y="120" width="100" height="66" fill="#0B1326"/><rect x="1046" y="126" width="88" height="54" fill="#1B2A4A"/><rect x="1084" y="186" width="12" height="10" fill="#0B1326"/><g class="scr"><rect x="1054" y="132" width="12" height="9" fill="#2A3B63"/><rect x="1054" y="144" width="12" height="9" fill="#2A3B63"/><rect x="1054" y="156" width="12" height="9" fill="#2A3B63"/><rect x="1054" y="168" width="12" height="9" fill="#2A3B63"/><rect x="1070" y="132" width="12" height="9" fill="#2A3B63"/><rect x="1070" y="144" width="12" height="9" fill="#2A3B63"/><rect x="1070" y="156" width="12" height="9" fill="#2A3B63"/><rect x="1070" y="168" width="12" height="9" fill="#2A3B63"/><rect x="1086" y="132" width="12" height="9" fill="#2A3B63"/><rect x="1086" y="144" width="12" height="9" fill="#2A3B63"/><rect x="1086" y="156" width="12" height="9" fill="#2A3B63"/><rect x="1086" y="168" width="12" height="9" fill="#2A3B63"/><rect x="1102" y="132" width="12" height="9" fill="#2A3B63"/><rect x="1102" y="144" width="12" height="9" fill="#2A3B63"/><rect x="1102" y="156" width="12" height="9" fill="#2A3B63"/><rect x="1102" y="168" width="12" height="9" fill="#2A3B63"/><rect x="1118" y="132" width="12" height="9" fill="#2A3B63"/><rect x="1118" y="144" width="12" height="9" fill="#2A3B63"/><rect x="1118" y="156" width="12" height="9" fill="#2A3B63"/><rect x="1118" y="168" width="12" height="9" fill="#2A3B63"/><rect class="tick t1" x="1070" y="132" width="12" height="9" fill="#9BC27A"/><rect class="tick t2" x="1102" y="144" width="12" height="9" fill="#9BC27A"/><rect class="tick t3" x="1086" y="156" width="12" height="9" fill="#9BC27A"/><rect class="tick t4" x="1118" y="168" width="12" height="9" fill="#9BC27A"/></g><g class="bot b3"><rect x="988" y="104" width="4" height="14" fill="#C9D1E3"/><rect class="led" x="986" y="98" width="8" height="8" fill="#9BC27A"/><rect x="966" y="118" width="48" height="38" rx="0" fill="#E7EBF3"/><rect x="972" y="126" width="36" height="18" fill="#15213B"/><rect class="eye" x="978" y="131" width="8" height="8" fill="#9BC27A"/><rect class="eye" x="994" y="131" width="8" height="8" fill="#9BC27A"/><rect x="970" y="158" width="40" height="38" fill="#C9D1E3"/><rect x="978" y="166" width="24" height="6" fill="#9BC27A"/><rect class="arm" x="1010" y="166" width="34" height="8" fill="#E7EBF3"/></g></g><rect x="1150" y="262" width="50" height="50" fill="#F0A830"/><rect x="1156" y="268" width="38" height="4" fill="#15213B"/><g class="sheet" style="animation-delay:-0.0s"><rect x="-40" y="270" width="26" height="22" fill="#fff"/><rect x="-36" y="275" width="14" height="3" fill="#F0A830"/><rect x="-36" y="281" width="18" height="2" fill="#B9C0CF"/><rect x="-36" y="285" width="12" height="2" fill="#B9C0CF"/></g><g class="sheet" style="animation-delay:-3.2s"><rect x="-40" y="270" width="26" height="22" fill="#fff"/><rect x="-36" y="275" width="14" height="3" fill="#4FB3BF"/><rect x="-36" y="281" width="18" height="2" fill="#B9C0CF"/><rect x="-36" y="285" width="12" height="2" fill="#B9C0CF"/></g><g class="sheet" style="animation-delay:-6.4s"><rect x="-40" y="270" width="26" height="22" fill="#fff"/><rect x="-36" y="275" width="14" height="3" fill="#E9785B"/><rect x="-36" y="281" width="18" height="2" fill="#B9C0CF"/><rect x="-36" y="285" width="12" height="2" fill="#B9C0CF"/></g><g class="sheet" style="animation-delay:-9.600000000000001s"><rect x="-40" y="270" width="26" height="22" fill="#fff"/><rect x="-36" y="275" width="14" height="3" fill="#9BC27A"/><rect x="-36" y="281" width="18" height="2" fill="#B9C0CF"/><rect x="-36" y="285" width="12" height="2" fill="#B9C0CF"/></g><g class="sheet" style="animation-delay:-12.8s"><rect x="-40" y="270" width="26" height="22" fill="#fff"/><rect x="-36" y="275" width="14" height="3" fill="#F0A830"/><rect x="-36" y="281" width="18" height="2" fill="#B9C0CF"/><rect x="-36" y="285" width="12" height="2" fill="#B9C0CF"/></g></svg></div>
+      <ol class="floor-steps">
+        <li><b>Line art</b>Your photos become clean colouring pages.</li>
+        <li><b>CV layout</b>Your details set into a layout recruiters can skim.</li>
+        <li><b>Post design</b>Posts in your colours, with captions written.</li>
+        <li><b>Scheduling</b>Booked in for when your customers are online.</li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-<section id="data"><div class="wrap">
-<h2>Data for AI</h2>
-<p class="lead">Clean, labelled South African datasets for training and testing AI models. Sold through Payhip.</p>
-<div class="feature" style="background:#0f2a2c">
-<img src="dataset.jpg" alt="South African road signs dataset preview">
-<div><span class="kicker">BEST VALUE</span><h2 style="margin-top:14px">South African AI Data Bundle</h2>
-<p>All three datasets below for <b style="color:#fff">$49</b> instead of $60: road signs, bilingual driving questions and an English–Afrikaans corpus.</p>
-<div class="btns"><a class="btn a" href="https://payhip.com/b/SG3tp">$49 · Get the bundle</a></div></div>
-</div>
-<div class="grid">
-<a class="card" href="https://payhip.com/b/OwjxQ"><img loading="lazy" src="dataset.jpg" alt="Road signs dataset"><div class="b"><span class="tag">Dataset</span><h3>South African Road Signs Dataset</h3><p>590 official SADC signs, English and Afrikaans labels, 11,800 training images with bounding boxes.</p><span class="price">$29</span></div></a>
-<a class="card" href="https://payhip.com/b/Wcfq7"><img loading="lazy" src="qa.jpg" alt="Driving Q&A dataset"><div class="b"><span class="tag">Dataset</span><h3>Driving Knowledge Q&amp;A (EN + AF)</h3><p>775 multiple-choice questions on road rules, controls and signs, 537 with sign images.</p><span class="price">$19</span></div></a>
-<a class="card" href="https://payhip.com/b/VN9Ad"><img loading="lazy" src="corpus.jpg" alt="English-Afrikaans corpus"><div class="b"><span class="tag">Dataset</span><h3>English–Afrikaans Parallel Corpus</h3><p>2,247 aligned road-safety sentence pairs with train, dev and test splits.</p><span class="price">$12</span></div></a>
-</div>
-</div></section>
+<section id="business" class="on-ink" style="margin-top:96px">
+  <div class="wrap">
+    <div class="biz-grid">
+      <div>
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="af" aria-pressed="false">Afrikaans</button><button type="button" data-l="xh" aria-pressed="false">isiXhosa</button></div>
+        <h2 data-t="h">Your Facebook page, handled.</h2>
+        <p class="lede" data-t="lede">You keep running the business. We plan, design and write your posts in your colours, then schedule them so your page never goes quiet.</p>
+        <div class="plan">
+          <div class="amt">R1,000 <small data-t="pm">a month</small></div>
+          <p class="small" style="margin-top:6px">About US$60 a month for international clients.</p>
+          <ul>
+            <li data-t="b1">4 designed posts a month for Facebook and Instagram</li>
+            <li data-t="b2">Captions written for you, in your voice</li>
+            <li data-t="b3">Scheduled at the times your customers are online</li>
+            <li data-t="b4">Extra posts R250 each, whenever you need them</li>
+          </ul>
+          <div class="calc">
+            <label for="calcN"><span data-t="cq">How many posts a month?</span> <b id="calcNv">4</b></label>
+            <input type="range" id="calcN" min="4" max="12" value="4" step="1">
+            <div class="calc-out"><span class="calc-total" id="calcT">R1,000</span><span class="small" id="calcS">a month, 4 posts included</span></div>
+          </div>
+          <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" id="calcGo" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20to%20ask%20about%20the%20R1%2C000%20Facebook%20page%20plan." data-t="wa">WhatsApp us about your page</a><a class="btn btn-line" style="color:var(--paper)" href="mailto:framespringstudio@gmail.com?subject=Facebook%20page%20plan" data-t="em">Email instead</a></p>
+          <p class="small" style="margin-top:14px" data-t="m2m">Month to month. Cancel any time.</p>
+        </div>
+      </div>
+      <div>
+        <div class="posts">
+          <div class="proof"><img src="post-2.webp" alt="Sample 'meet the team' post" width="560" height="700" loading="lazy"></div>
+          <div class="proof"><img src="post-1.webp" alt="Sample post announcing fresh bread" width="560" height="700" loading="lazy"></div>
+          <div class="proof"><img src="post-3.webp" alt="Sample post for a party platter order" width="560" height="700" loading="lazy"></div>
+        </div>
+        <p class="small" style="margin-top:14px" data-t="smp">Sample posts for a made-up bakery. Yours use your photos, colours and logo.</p>
+        <div class="result">
+          <span class="x">4&times;</span>
+          <p data-t="res">Staff introduction posts we made for Executive Financial Services in East London got about four times the views of their usual posts.</p>
+        </div>
+      </div>
+    </div>
 
-<section class="svc"><div class="wrap">
-<h2>Hire us on Fiverr</h2>
-<p class="lead">Prefer Fiverr? Order the same services there, worldwide.</p>
-<div class="grid" id="fiverr-grid"></div>
-</div></section>
+    <style>
+    .how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:80px;border-top:1px solid rgba(247,247,244,.25)}
+    .how li{list-style:none;padding:22px 22px 0 0}
+    .how b{display:block;font:800 2rem/1 var(--disp);color:var(--gold);margin-bottom:10px}
+    .how h3{font-size:1.1rem;margin-bottom:4px}
+    .check{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:56px;padding:26px 30px;border-radius:14px;background:var(--gold);color:var(--ink)}
+    .check h3{font-size:1.4rem}
+    .faq{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+    .faq details{border-top:1px solid rgba(247,247,244,.22);padding:16px 0}
+    .faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style-position:inside}
+    .faq p{color:#C7CCDA;margin-top:8px}
+    @media (max-width:800px){.how{grid-template-columns:1fr 1fr}.check{grid-template-columns:1fr}.faq{grid-template-columns:1fr}}
+    </style>
+    <h3 style="margin-top:80px;font-size:1.5rem" data-t="how">How the page plan works</h3>
+    <ol class="how" style="margin-top:0;padding:0">
+      <li><b>1</b><h3 data-t="s1h">Quick chat</h3><p class="small" data-t="s1p">Tell us about your business, your customers and what you want more of.</p></li>
+      <li><b>2</b><h3 data-t="s2h">We draft the month</h3><p class="small" data-t="s2p">Four posts designed and written, in your colours.</p></li>
+      <li><b>3</b><h3 data-t="s3h">You approve</h3><p class="small" data-t="s3p">Ask for changes until you're happy. Nothing goes out without your OK.</p></li>
+      <li><b>4</b><h3 data-t="s4h">We post them</h3><p class="small" data-t="s4p">Scheduled on Facebook and Instagram, and we keep an eye on how they do.</p></li>
+    </ol>
+    <div class="check">
+      <div><h3 data-t="fch">Free page check</h3><p style="margin-top:6px" data-t="fcp">Send us your Facebook page link and we'll reply with three practical ways to get more people engaging. No obligation.</p></div>
+      <a class="btn btn-ink" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20please%20check%20my%20Facebook%20page%3A%20" data-t="fcb">Get my free page check</a>
+    </div>
+    <div class="faq">
+      <details><summary data-t="q1">Is there a contract?</summary><p data-t="a1">No. The plan runs month to month and you can cancel any time.</p></details>
+      <details><summary data-t="q2">Who supplies the photos?</summary><p data-t="a2">Send photos from your phone whenever you have them. If you don't, we design posts with graphics and text instead.</p></details>
+      <details><summary data-t="q3">How do I pay?</summary><p data-t="a3">We send an invoice in rand each month. The monthly fee is paid in advance, and any extra posts are added to the next invoice.</p></details>
+      <details><summary data-t="q4">Can I see the posts before they go out?</summary><p data-t="a4">Always. Every post is sent to you for approval first.</p></details>
+    </div>
 
-<section id="contact" class="contact"><div class="wrap">
-<h2>Let's work together</h2>
-<p style="margin:10px auto 26px;max-width:560px">Questions, custom work or a quote for your business page? Get in touch.</p>
-<div class="btns" style="justify-content:center">
-<a class="btn a" href="mailto:framespringstudio@gmail.com">framespringstudio@gmail.com</a>
-<a class="btn o" href="https://www.facebook.com/1285166511356633">Facebook</a>
-<a class="btn o" href="https://www.instagram.com/framespringstudio">Instagram</a>
-</div></div></section>
+    <h3 style="margin-top:80px;font-size:1.5rem">One-off designs</h3>
+    <p class="small" style="margin-top:6px">Ordered and paid online through Payhip in US dollars. Rand amounts are approximate.</p>
+    <div class="oneoffs">
+      <a class="oneoff" href="https://payhip.com/b/zg17Y"><h3>Meet the Team posts</h3><p class="small">Five staff introduction posts, the kind that got Executive Financial Services 4&times; the views.</p><span class="price">$45 <span class="zar">(about R740)</span></span></a>
+      <a class="oneoff" href="https://payhip.com/b/oYPsO"><h3>Event flyer</h3><p class="small">For churches, schools and community events. Print and social sizes.</p><span class="price">$12 <span class="zar">(about R200)</span></span></a>
+      <a class="oneoff" href="https://payhip.com/b/rgi3A"><h3>Funeral programme</h3><p class="small">A dignified printable memorial programme, made with care.</p><span class="price">$15 <span class="zar">(about R250)</span></span></a>
+    </div>
+  </div>
+</section>
 
-<footer>© 2026 FrameSpring Studio · East London, South Africa · Digital products are downloads only; nothing physical is shipped.</footer>
+<section id="cv">
+  <div class="wrap cv-grid">
+    <div>
+      <div class="ba" style="--pos:50%">
+        <div class="ba-frame">
+          <img src="cv-before.webp" alt="The CV before: a plain block of text" width="760" height="1075">
+          <img class="ba-after" src="cv-after.webp" alt="The same CV after our redesign" width="760" height="1075">
+          <span class="ba-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the CV before and after">
+          <span class="ba-knob"></span>
+        </div>
+        <div class="ba-tags"><span>Before</span><span>After</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Same person. A CV that gets read.</h2>
+      <p class="lede">Recruiters skim. We put your best work at the top, cut the waffle, and keep the layout clean enough to pass the computer checks too. Drag the slider to compare.</p>
+      <div class="cv-options">
+        <a class="opt free" href="https://framespring-studio.onrender.com/cv-start?utm_source=site"><h3>Free CV builder</h3><p>Fill it in on your phone in about 5 minutes. Download as PDF or Word.</p><span class="price">Free</span></a>
+        <a class="opt" href="https://framespring-studio.onrender.com/cv-start?utm_source=site-pro"><h3>Professional designs</h3><p>Premium layouts like the redesign shown here, ready in minutes.</p><span class="price">From R29 <span class="zar">(about $2)</span></span></a>
+        <a class="opt" href="https://www.fiverr.com/framespring"><h3>We redesign it for you</h3><p>Send us your old CV and we rewrite and design it. Order on Fiverr.</p><span class="price">From $10 <span class="zar">(about R165)</span></span></a>
+      </div>
+      <p class="small" style="margin-top:18px">Just finished matric? Make your first CV free in the builder, no experience needed.</p>
+    </div>
+  </div>
+  <style>
+  .live{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center;margin-top:96px;padding-top:72px;border-top:1px solid var(--line)}
+  .live h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+  .fields{display:grid;gap:14px;margin-top:26px}
+  .fields label{font-weight:700;font-size:.95rem;display:grid;gap:6px}
+  .fields input{font:500 1rem var(--body);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .fields input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,110,120,.15)}
+  .swatches{display:flex;gap:10px;align-items:center;margin-top:4px}
+  .swatches button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+  .swatches button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+  .paper{--c:#15213B;--a:#F0A830;background:#fff;aspect-ratio:210/297;width:100%;max-width:470px;margin:0 auto;display:grid;grid-template-columns:34% 1fr;box-shadow:0 1px 2px rgba(21,33,59,.12),0 18px 44px -18px rgba(21,33,59,.45);font-size:clamp(7px,1.05vw,11px);line-height:1.45;overflow:hidden;transition:none}
+  .paper aside{background:var(--c);color:#fff;padding:12% 9%}
+  .paper .mono{width:52%;aspect-ratio:1;border-radius:50%;border:2px solid var(--a);display:grid;place-items:center;font:800 2.2em/1 var(--disp);margin-bottom:16%}
+  .paper aside h4{font:800 .9em var(--body);letter-spacing:.12em;color:var(--a);margin:14% 0 5%}
+  .paper aside p{opacity:.85}
+  .bar{height:.45em;background:rgba(255,255,255,.18);border-radius:9px;margin:.5em 0 .9em}.bar i{display:block;height:100%;background:var(--a);border-radius:9px}
+  .paper main{padding:12% 9%;color:#1f2633}
+  .paper .nm{font:800 2.5em/1 var(--disp);letter-spacing:-.02em;color:var(--c);word-break:break-word}
+  .paper .jt{font-weight:800;letter-spacing:.14em;color:var(--a);filter:brightness(.8);margin:.6em 0 1.2em;font-size:.95em}
+  .paper h5{font:800 .9em var(--body);letter-spacing:.12em;color:var(--c);border-bottom:1px solid #E1E4EA;padding-bottom:.35em;margin:1.4em 0 .6em}
+  .ln2{height:.55em;background:#E6E9EF;border-radius:9px;margin:.55em 0}
+  .live .note{margin-top:14px}
+  @media (max-width:900px){.live{grid-template-columns:1fr;gap:36px}}
+  </style>
+  <div class="wrap live" id="live-cv">
+    <div>
+      <h2>See your CV come to life.</h2>
+      <p class="lede">Type your name and the job you want. Your CV designs itself as you type.</p>
+      <div class="fields">
+        <label for="cvName">Your name<input id="cvName" autocomplete="name" maxlength="40" placeholder="Thandi Mokoena"></label>
+        <label for="cvJob">Job you want<input id="cvJob" maxlength="40" placeholder="Retail supervisor"></label>
+        <div><span style="font-weight:700;font-size:.95rem">Colour</span>
+          <div class="swatches" role="group" aria-label="CV colour">
+            <button type="button" aria-label="Navy" aria-pressed="true" data-c="#15213B" data-a="#F0A830" style="background:#15213B"></button>
+            <button type="button" aria-label="Teal" aria-pressed="false" data-c="#0F5C63" data-a="#F2B45A" style="background:#0F5C63"></button>
+            <button type="button" aria-label="Burgundy" aria-pressed="false" data-c="#6B1F2A" data-a="#E9B44C" style="background:#6B1F2A"></button>
+            <button type="button" aria-label="Charcoal" aria-pressed="false" data-c="#2B2F36" data-a="#7FC4B5" style="background:#2B2F36"></button>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:26px"><a class="btn btn-ink" id="cvGo" href="https://framespring-studio.onrender.com/cv-start?utm_source=site-live">Finish my CV free</a></p>
+      <p class="small note">The free builder adds your experience, skills and contact details, then gives you a PDF or Word file.</p>
+    </div>
+    <div class="paper" id="paper" aria-label="Live preview of your CV">
+      <aside><div class="mono" id="pMono">TM</div><h4>CONTACT</h4><div class="ln2" style="background:rgba(255,255,255,.2);width:90%"></div><div class="ln2" style="background:rgba(255,255,255,.2);width:70%"></div><div class="ln2" style="background:rgba(255,255,255,.2);width:80%"></div>
+        <h4>SKILLS</h4><p>Customer service</p><div class="bar"><i style="width:90%"></i></div><p>Team leading</p><div class="bar"><i style="width:75%"></i></div><p>Stock control</p><div class="bar"><i style="width:65%"></i></div>
+        <h4>LANGUAGES</h4><p>English, isiXhosa, Afrikaans</p></aside>
+      <main><div class="nm" id="pName">Thandi Mokoena</div><div class="jt" id="pJob">RETAIL SUPERVISOR</div>
+        <div class="ln2"></div><div class="ln2" style="width:92%"></div><div class="ln2" style="width:70%"></div>
+        <h5>EXPERIENCE</h5><div class="ln2" style="width:60%;background:#cfd4dd"></div><div class="ln2"></div><div class="ln2" style="width:85%"></div><div class="ln2" style="width:78%"></div>
+        <div class="ln2" style="width:55%;background:#cfd4dd;margin-top:1.2em"></div><div class="ln2" style="width:95%"></div><div class="ln2" style="width:80%"></div>
+        <h5>EDUCATION</h5><div class="ln2" style="width:65%;background:#cfd4dd"></div><div class="ln2" style="width:50%"></div>
+        <h5>REFERENCES</h5><div class="ln2" style="width:45%"></div></main>
+    </div>
+  </div>
+</section>
 
+<section id="try" class="try">
+  <style>
+  .try{background:var(--ink);color:var(--paper);padding:88px 0}
+  .try-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+  .try .lede{color:#C7CCDA}
+  .try-stage{position:relative;max-width:520px;margin:0 auto;width:100%}
+  .try-frame{position:relative;overflow:hidden;background:#fff;border-radius:6px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+  .try-frame canvas,.try-frame img{display:block;width:100%;height:auto}
+  .try-frame .over{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--pos,50%))}
+  .try-frame .ba-line{background:var(--gold)}
+  .try-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
+  .try-controls label.btn{cursor:pointer}
+  .try-controls input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+  .try-controls input[type=file]:focus-visible+label{outline:3px solid var(--gold);outline-offset:3px}
+  .detail{display:flex;align-items:center;gap:12px;margin-top:22px;color:#C7CCDA;font-size:.95rem}
+  .detail input{accent-color:var(--gold);width:180px}
+  .try-note{margin-top:18px;font-size:.9rem;color:#9AA3B8}
+  .try-busy{position:absolute;inset:0;display:none;place-items:center;background:rgba(21,33,59,.55);color:#fff;font-weight:700}
+  .try-stage.busy .try-busy{display:grid}
+  @media (max-width:900px){.try-grid{grid-template-columns:1fr;gap:36px}}
+  </style>
+  <div class="wrap try-grid">
+    <div>
+      <h2>Try it with your own photo.</h2>
+      <p class="lede">Pick a photo and watch it turn into a colouring page in a few seconds. Drag the slider to compare.</p>
+      <div class="try-controls">
+        <input type="file" id="tryFile" accept="image/*">
+        <label for="tryFile" class="btn btn-gold">Choose a photo</label>
+        <a class="btn btn-line" style="color:var(--paper)" href="https://payhip.com/b/5GIys">Order the full book</a>
+      </div>
+      <div class="detail"><label for="tryDetail">Detail</label><input type="range" id="tryDetail" min="1" max="10" value="5"><span id="tryDetailVal">5</span></div>
+      <p class="try-note">Your photo stays on your phone or computer. Nothing is uploaded. This is a quick preview: in the real book, every page is redrawn as clean line art.</p>
+    </div>
+    <div class="try-stage" id="tryStage">
+      <div class="try-frame ba" style="--pos:50%">
+        <img id="tryPhoto" src="try-sample.webp" alt="The photo before" width="512" height="683">
+        <canvas id="tryOut" class="over" aria-label="The colouring page made from the photo"></canvas>
+        <span class="ba-line"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the photo and the colouring page">
+        <span class="ba-knob"></span>
+      </div>
+      <div class="try-busy">Drawing your page...</div>
+      <div class="ba-tags"><span style="color:#C7CCDA">Photo</span><span style="color:var(--gold)">Colouring page</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gift" class="gift">
+  <div class="wrap gift-grid">
+    <div>
+      <h2>Your photos, made into a colouring book.</h2>
+      <p class="lede">A gift nobody else can give: their own family, wedding or holiday as colouring pages, with names on the cover and your dedication inside.</p>
+      <ol class="steps">
+        <li><span>Send us 5 to 20 favourite photos.</span></li>
+        <li><span>We turn each one into clean line art and lay out the book.</span></li>
+        <li><span>You get a print-ready PDF to print at home or at any print shop.</span></li>
+      </ol>
+      <p style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-ink" href="https://payhip.com/b/5GIys">Order the book</a>
+        <span class="price">From $8 <span class="zar">(about R130)</span></span>
+      </p>
+    </div>
+    <div class="gift-pics">
+      <div class="proof"><img src="colour-couple.webp" alt="A beach photo of a couple beside the colouring page made from it" width="640" height="960" loading="lazy"></div>
+      <div class="proof"><img src="colour-names.webp" alt="A book cover with the couple's names and a dedication page" width="900" height="541" loading="lazy"></div>
+    </div>
+  </div>
+  <style>
+  .gal{margin-top:72px}
+  .gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .gal-head h3{font-size:1.5rem}
+  .gal-nav{display:flex;gap:8px}
+  .gal-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font:700 1.2rem var(--body);cursor:pointer;color:var(--ink)}
+  .gal-nav button:hover{background:var(--ink);color:var(--paper)}
+  .gal-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+  .g-item{flex:0 0 clamp(200px,24vw,280px);margin:0;scroll-snap-align:start;min-width:0}
+  .g-item img{width:100%;height:auto;background:#fff;box-shadow:0 1px 2px rgba(21,33,59,.12),0 10px 26px -12px rgba(21,33,59,.4)}
+  .g-item figcaption{margin-top:10px;font-weight:600;font-size:.93rem}
+  </style>
+  <div class="wrap gal">
+    <div class="gal-head"><div><h3>Pages from our sample books</h3><p class="small" style="margin-top:4px">Sample books made to show the style. Tap a page to see it bigger.</p></div>
+      <div class="gal-nav"><button type="button" id="galPrev" aria-label="Previous pages">&larr;</button><button type="button" id="galNext" aria-label="Next pages">&rarr;</button></div></div>
+    <div class="gal-track" id="galTrack" tabindex="0" aria-label="Sample colouring book pages"><figure class="g-item"><img src="book-granny-cover.webp" alt="Granny Rose & Ben: the cover" width="637" height="900" loading="lazy"><figcaption>Granny Rose & Ben: the cover</figcaption></figure><figure class="g-item"><img src="book-granny-page.webp" alt="Their garden photo as a page" width="637" height="900" loading="lazy"><figcaption>Their garden photo as a page</figcaption></figure><figure class="g-item"><img src="book-maya-cover.webp" alt="Maya & Daniel: anniversary gift" width="637" height="900" loading="lazy"><figcaption>Maya & Daniel: anniversary gift</figcaption></figure><figure class="g-item"><img src="book-maya-page.webp" alt="Sunday coffee, ready to colour" width="637" height="900" loading="lazy"><figcaption>Sunday coffee, ready to colour</figcaption></figure><figure class="g-item"><img src="book-emma-dedication.webp" alt="Your own dedication inside" width="637" height="900" loading="lazy"><figcaption>Your own dedication inside</figcaption></figure><figure class="g-item"><img src="book-emma-page.webp" alt="Sunset on the beach" width="637" height="900" loading="lazy"><figcaption>Sunset on the beach</figcaption></figure></div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Printables</h2>
+        <p class="lede">Instant downloads, bought from all over the world. Print at home or at a print shop.</p>
+      </div>
+      <a class="btn btn-line" href="https://payhip.com/FrameSpringStudio">See all 20+ in the shop</a>
+    </div>
+    <div class="shop">
+      <a class="item i-tall" href="https://payhip.com/b/c6UVM"><div class="im"><img src="art-earth-room.webp" alt="Terracotta Earth prints framed above a sofa" loading="lazy"></div><div class="tx"><h3>Terracotta Earth wall art, set of 3</h3><p>Mid-century abstract prints in terracotta, forest green and sand. Four print ratios, up to 24 &times; 36 in.</p><div class="row"><span class="price">$5.95 <span class="zar">(about R100)</span></span><span class="go">View prints</span></div></div></a>
+      <a class="item i-wide" href="https://payhip.com/b/mPDpn"><div class="im"><img src="signs-sa.webp" alt="First and last day of school signs, Grade R to Matric" loading="lazy"></div><div class="tx"><h3>First and last day of school signs 2027</h3><p>56 signs from Grade R to Matric, A4 and US Letter.</p><div class="row"><span class="price">$3.95 <span class="zar">(about R65)</span></span><span class="go">View signs</span></div></div></a>
+      <a class="item i-wide" href="https://payhip.com/b/QtUHf"><div class="im"><img src="signs-us.webp" alt="100th day, first and last day of school signs" loading="lazy"></div><div class="tx"><h3>100th day, first and last day of school signs</h3><p>82 signs, preschool to 12th grade.</p><div class="row"><span class="price">$3.95 <span class="zar">(about R65)</span></span><span class="go">View signs</span></div></div></a>
+      <a class="item i-third" href="https://payhip.com/b/ua4hz"><div class="im"><img src="activity.webp" alt="Pages from the Christmas activity pack" loading="lazy" style="object-position:top"></div><div class="tx"><h3>Christmas activity pack for kids</h3><p>58 pages of colouring, mazes, puzzles and crafts.</p><div class="row"><span class="price">$3.95 <span class="zar">(about R65)</span></span><span class="go">View pack</span></div></div></a>
+      <a class="item i-third" href="https://payhip.com/b/CMB7U"><div class="im"><img src="k53.webp" alt="K53 learner's licence test pack" loading="lazy"></div><div class="tx"><h3>K53 learner's licence test pack</h3><p>75 printable pages: 77 signs, signals and markings, 238 questions with answers.</p><div class="row"><span class="price">$2.99 <span class="zar">(about R50)</span></span><span class="go">View pack</span></div></div></a>
+      <a class="item i-third" href="https://payhip.com/b/5GIys"><div class="im"><img src="colour-couple.webp" alt="Personalised photo colouring page" loading="lazy" style="object-position:center 30%"></div><div class="tx"><h3>Personalised photo colouring book</h3><p>Your own photos as colouring pages, with names and a dedication.</p><div class="row"><span class="price">From $8 <span class="zar">(about R130)</span></span><span class="go">Order</span></div></div></a>
+    </div>
+    <p class="freebies"><span>Try one free:</span> <a href="https://payhip.com/b/aVrgB">Christmas gift tags</a> <a href="https://payhip.com/b/20BEN">Sight word worksheets</a></p>
+    <style>.freebies{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-weight:600}.freebies a{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--teal)}.freebies a:hover{border-color:var(--teal)}</style>
+  </div>
+</section>
+
+<section id="free" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Free to use</h2><p class="lede">Built by us, no sign-up needed.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://framespring-studio.onrender.com/cv-start?utm_source=site-free"><img src="cv-matric.webp" alt="" loading="lazy" style="object-position:top"><div><h3>Free CV builder</h3><p class="small">A clean CV on your phone in 5 minutes, as PDF or Word.</p><span class="go">Start your CV</span></div></a>
+      <a class="tool" href="https://k53.framespringstudio.co.za/?utm_source=framespring-site"><img src="k53.webp" alt="" loading="lazy"><div><h3>K53 learner's licence practice</h3><p class="small">601 official road signs, 238 practice questions and a timed mock test, in English and Afrikaans.</p><span class="go">Start practising</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="guides" style="padding-top:0">
+  <style>
+  .guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .guide{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .guide:hover{border-color:var(--ink)}
+  .guide img{aspect-ratio:1200/630;object-fit:cover;width:100%}
+  .guide div{padding:18px 20px 20px}
+  .guide p{color:var(--muted);font-size:.95rem;margin-top:6px}
+  @media (max-width:900px){.guides{grid-template-columns:1fr 1fr}}@media (max-width:600px){.guides{grid-template-columns:1fr}}
+  </style>
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Guides</h2><p class="lede">Short, useful reads from the studio.</p></div></div>
+    <div class="guides">
+      <a class="guide" href="first-day-of-school-signs-2027.html"><img src="guide-school-signs.webp" alt="" loading="lazy" width="1200" height="630"><div><h3>First day of school signs 2027 for South Africa</h3><p>What to write on the sign, and 8 tips for a first-day photo you'll keep forever.</p></div></a>
+      <a class="guide" href="new-year-colouring-pages-for-adults.html"><img src="guide-colouring.webp" alt="" loading="lazy" width="1200" height="630"><div><h3>New Year colouring for adults: 10 calm ideas</h3><p>Simple ways to make colouring a relaxing 2027 habit, plus printing tips.</p></div></a>
+      <a class="guide" href="first-cv-after-matric.html"><img src="guide-first-cv.webp" alt="" loading="lazy" width="1200" height="629"><div><h3>Your first CV after matric</h3><p>What to put on it with no work experience, plus 5 tips that get it read.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="data">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Data for AI teams</h2><p class="lede">Clean, labelled South African datasets for training and testing models. Free samples on Kaggle.</p></div></div>
+    <div class="data-list">
+      <a class="best" href="https://payhip.com/b/SG3tp"><h3>All three datasets</h3><p>Road signs, driving Q&amp;A and the English–Afrikaans corpus together.</p><span class="price">$49 <span style="font:500 .9rem var(--body);opacity:.7"><s>$60</s></span> <span class="zar">(about R810)</span></span></a>
+      <a href="https://payhip.com/b/OwjxQ"><h3>SA road signs</h3><p>590 SADC signs, English and Afrikaans labels, 11,800 training images.</p><span class="price">$29 <span class="zar">(about R480)</span></span></a>
+      <a href="https://payhip.com/b/Wcfq7"><h3>Driving knowledge Q&amp;A</h3><p>775 multiple-choice questions, 537 with sign images.</p><span class="price">$19 <span class="zar">(about R315)</span></span></a>
+      <a href="https://payhip.com/b/VN9Ad"><h3>English–Afrikaans corpus</h3><p>2,247 aligned road-safety sentence pairs with train, dev and test splits.</p><span class="price">$12 <span class="zar">(about R200)</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <style>
+  .about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:center}
+  .about .proof img{width:100%;aspect-ratio:1;object-fit:cover}
+  .about p+p{margin-top:14px}
+  @media (max-width:700px){.about{grid-template-columns:1fr;gap:22px;justify-items:start}.about .proof{width:62%;max-width:240px}}
+  </style>
+  <div class="wrap about">
+    <div class="proof"><img src="justin.webp" alt="Justin, founder of FrameSpring Studio" width="800" height="800" loading="lazy"></div>
+    <div>
+      <h2>Hi, I'm Justin.</h2>
+      <p class="lede">I started FrameSpring in East London so small businesses, job seekers and families can get design work that looks professional, without agency prices.</p>
+      <p>When you WhatsApp the studio, you're talking to me. Every post, CV and book that leaves the studio is my responsibility, and I want it right.</p>
+      <p style="margin-top:22px"><a class="btn btn-ink" href="https://wa.me/27836432445?text=Hi%20Justin%2C%20I%27d%20like%20to%20chat%20about%20design%20work.">Say hi on WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="on-ink contact">
+  <div class="wrap">
+    <h2>Tell us what you need.</h2>
+    <p class="lede">A page that needs posts, a CV that needs work, or something custom.</p>
+    <div class="row">
+      <a class="btn btn-gold" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20to%20chat%20about%20design%20work.">WhatsApp 083 643 2445</a>
+      <a class="btn btn-line on-ink-line" href="mailto:framespringstudio@gmail.com">framespringstudio@gmail.com</a>
+      <a class="btn btn-line on-ink-line" href="https://www.facebook.com/1285166511356633">Message us on Facebook</a>
+      <a class="btn btn-line on-ink-line" href="https://www.instagram.com/framespringstudio">Instagram</a>
+      <a class="btn btn-line on-ink-line" href="https://www.fiverr.com/framespring">Hire us on Fiverr</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>&copy; 2026 FrameSpring Studio, East London, South Africa</span><span>Printables are for personal use. Payments are handled securely by Payhip and Fiverr.</span></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden><button class="lb-x" type="button" aria-label="Close">&times;</button><img id="lbImg" alt=""></div>
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(11,18,34,.92);display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:85vh;width:auto;height:auto;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.lb-x{position:absolute;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:400 2rem/1 var(--body);cursor:pointer}
+.zoomable{cursor:zoom-in}
+</style>
+<style>
+.mbar{display:none}
+@media (max-width:700px){.mbar{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;padding:0;border-radius:50%;box-shadow:0 8px 24px rgba(21,33,59,.35)}.mbar svg{width:30px;height:30px}.mbar span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}footer{padding-bottom:84px}}
+</style>
+<a class="btn btn-gold mbar" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20to%20chat%20about%20design%20work."><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#15213B" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.8-.4z"/></svg><span>WhatsApp us</span></a>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"FrameSpring Studio","url":"https://framespringstudio.co.za/","image":"https://framespringstudio.co.za/og.jpg","telephone":"+27836432445","email":"framespringstudio@gmail.com","address":{"@type":"PostalAddress","addressLocality":"East London","addressRegion":"Eastern Cape","addressCountry":"ZA"},"areaServed":"East London","description":"Facebook page management for local businesses from R1,000 a month, CV design and printables.","sameAs":["https://www.facebook.com/1285166511356633","https://www.instagram.com/framespringstudio","https://www.fiverr.com/framespring"]}</script>
 <script>
-const CDN=f=>'https://payhip.com/cdn-cgi/image/format=auto,width=600/https://pe56d.s3.amazonaws.com/'+f;
-const P=[
-['5GIys','Personalised photo colouring book','Your photos as colouring pages, with names and a dedication.','From $8.00','o_1kafi8mjs1e7dfhm1pfc1g6h133b1a.jpg','Colouring'],
-['CMB7U',"K53 learner's licence test pack",'75-page printable PDF: 77 signs, signals and markings, 238 questions with answers.','$2.99','o_1kafchpv7ndd1a92795c8g15em1f.jpg','Learning'],
-['c6UVM','Terracotta Earth wall art (set of 3)','Mid-century abstract prints in earthy tones.','$5.95','o_1ka79tfm0cta15sfoemadav883d.jpg','Wall art'],
-['3z6fC','Terracotta Harmony wall art (set of 3)','Boho abstract prints, printable at home or a print shop.','$4.95','o_1ka7435jh13te18mo1f0t4q4r8c1g.jpg','Wall art'],
-['QtUHf','100th day, first and last day of school signs','82 printable signs, preschool to 12th grade.','$3.95','o_1k9vjpnklm3g13u5nrb4711ad1l.jpg','School'],
-['mPDpn','First and last day of school signs 2027','56 signs, Grade R to Matric, A4 and US Letter.','$3.95','o_1k9l9qsum13ji1ro48na1bngi1q1i.jpg','School'],
-['MHFB0','Personalised birthday invitation','Dinosaur, space or magical garden. Print PDF and phone image.','$3.95','o_1k7772mre1e4i11lt982k9a1rl11f.jpg','Custom'],
-['ua4hz','Christmas activity pack for kids','58 pages of colouring, mazes, puzzles and crafts.','$3.95','o_1k8lms7h6ap01g6q1davieg3eb1g.jpg','Colouring'],
-['NP70w','Cozy colouring book for adults','46 relaxing pages: cottages, cafés and reading nooks.','$1.99','o_1k827qg371e9r17eaurm1ibjcea1j.jpg','Colouring'],
-['Vxhpc','Christmas colouring and gift tags bundle','Colouring pages plus matching tags and stationery.','$2.99','o_1k4tijbdajlkavu151k3s1aeqf.png','Colouring'],
-['Q6q8I','Christmas colouring pages for kids','18 Santa, reindeer and elf colouring sheets.','$1.99','o_1k83diksk1n41qvk10t61d5dvom1k.png','Colouring'],
-['26u9w','Sight word adventures','10 illustrated word worksheets with answers.','$2.50','o_1k83trfsk1fpud2d186cokg13o11i.jpg','Learning'],
-['20BEN','Free sight word worksheets','can, see, play: kindergarten reading practice.','Free','o_1k7mjnae21ur8k51nt117131gkf1f.png','Learning'],
-['0liMG','Christmas gift tags and labels','Santa, reindeer and snowman tags, instant PDF.','$1.75','o_1k81rludpm1b7ru12f914t3nli1i.jpg','Colouring'],
-['aVrgB','Free Christmas gift tags','Santa, reindeer and elf tags to print at home.','Free','o_1k81ro7j44q619gh15s91rbgbu81f.jpg','Colouring']];
-const S=[
-['zg17Y','Meet the Team posts','5 custom staff introduction posts for Facebook and Instagram.','$45.00','o_1k8ooojd076c18j215591lmrn7l1f.png'],
-['oYPsO','Event flyer design','Church, school and community posters, print and social sizes.','$12.00','o_1k8ooranpm44hun1ge4vqk1dda1f.png'],
-['rgi3A','Funeral programme design','A dignified memorial programme, printable PDF.','$15.00','o_1k8ooq46t1iks11jfvb851grgg1f.png'],
-['5GIys','Personalised colouring book','Your own photos turned into a colouring book gift.','From $8.00','o_1kafi8mjs1e7dfhm1pfc1g6h133b1a.jpg']];
-const F=[
-['Facebook and Instagram posts','From $10','design-scroll-stopping-facebook-and-instagram-posts-for-your-business','520327061/original/37db9cfa15ceb2d6c3124f60b68dd899d6ee51f5.png'],
-['Photo colouring book gift','From $10','turn-your-photos-into-a-personalized-coloring-book-gift-with-names','520733267/original/dce57eb21e87520000b7a3e81a70383ffd3ff854.jpg'],
-['Excel, Sheets and CSV cleanup','From $15','clean-and-format-your-messy-excel-google-sheets-or-csv-data','519818009/original/a2e48e2ce8b437315518e0de8d48ad89f38dcc65.png'],
-['Shopify / WooCommerce CSV fix','From $25','fix-your-shopify-or-woocommerce-product-csv-so-it-imports-cleanly','519818676/original/c3c4a90b1df9088a382a9768cfc7292ede68a9aa.png']];
-const card=(href,img,tag,t,d,p)=>`<a class="card" href="${href}"><img loading="lazy" src="${img}" alt="${t}"><div class="b">${tag?`<span class="tag">${tag}</span>`:''}<h3>${t}</h3><p>${d}</p><span class="price">${p}</span></div></a>`;
-document.getElementById('services-grid').innerHTML=S.map(s=>card('https://payhip.com/b/'+s[0],CDN(s[4]),'Custom',s[1],s[2],s[3])).join('');
-document.getElementById('fiverr-grid').innerHTML=F.map(f=>card('https://www.fiverr.com/framespring/'+f[2],'https://fiverr-res.cloudinary.com/t_medium7_x2,q_auto,f_auto/gigs/'+f[3],'Fiverr',f[0],'Order on Fiverr with buyer protection.',f[1])).join('');
-const cats=['All',...new Set(P.map(p=>p[5]))];let cur='All';
-function draw(){document.getElementById('shop-grid').innerHTML=P.filter(p=>cur==='All'||p[5]===cur).map(p=>card('https://payhip.com/b/'+p[0],CDN(p[4]),p[5],p[1],p[2],p[3])).join('');
-document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" onclick="cur='${c}';draw()">${c}</button>`).join('')}
-draw();
+
+window.__L='en';window.__T={"h": {"en": "Your Facebook page, handled.", "af": "Jou Facebook-blad, hanteer.", "xh": "Iphepha lakho likaFacebook, silinakekela thina."}, "lede": {"en": "You keep running the business. We plan, design and write your posts in your colours, then schedule them so your page never goes quiet.", "af": "Jy hou aan om jou besigheid te bestuur. Ons beplan, ontwerp en skryf jou plasings in jou kleure, en skeduleer dit sodat jou blad nooit stil raak nie.", "xh": "Wena qhubeka nokuqhuba ishishini lakho. Thina siceba, siyila size sibhale iiposti zakho ngemibala yakho, emva koko sizicwangcise ukuze iphepha lakho lingaze lithi cwaka."}, "pm": {"en": "a month", "af": "per maand", "xh": "ngenyanga"}, "b1": {"en": "4 designed posts a month for Facebook and Instagram", "af": "4 ontwerpte plasings per maand vir Facebook en Instagram", "xh": "Iiposti ezi-4 eziyilweyo ngenyanga zikaFacebook neInstagram"}, "b2": {"en": "Captions written for you, in your voice", "af": "Onderskrifte vir jou geskryf, in jou stem", "xh": "Amagama ecaciso abhalwe sithi, ngelizwi lakho"}, "b3": {"en": "Scheduled at the times your customers are online", "af": "Geskeduleer vir die tye wanneer jou kliënte aanlyn is", "xh": "Zicwangciswe ngamaxesha apho abathengi bakho bakwi-intanethi"}, "b4": {"en": "Extra posts R250 each, whenever you need them", "af": "Ekstra plasings R250 elk, wanneer jy dit nodig het", "xh": "Iiposti ezongezelelweyo zi-R250 inye, nanini na uzidinga"}, "cq": {"en": "How many posts a month?", "af": "Hoeveel plasings per maand?", "xh": "Zingaphi iiposti ngenyanga?"}, "wa": {"en": "WhatsApp us about your page", "af": "WhatsApp ons oor jou blad", "xh": "Sithumelele i-WhatsApp ngephepha lakho"}, "em": {"en": "Email instead", "af": "E-pos eerder", "xh": "Thumela i-imeyile"}, "m2m": {"en": "Month to month. Cancel any time.", "af": "Maand tot maand. Kanselleer enige tyd.", "xh": "Inyanga nenyanga. Ungayeka nanini na."}, "res": {"en": "Staff introduction posts we made for Executive Financial Services in East London got about four times the views of their usual posts.", "af": "Personeel-bekendstellingsplasings wat ons vir Executive Financial Services in Oos-Londen gemaak het, het omtrent vier keer meer kyke gekry as hul gewone plasings.", "xh": "Iiposti zokwazisa abasebenzi esizenzele i-Executive Financial Services eMonti zajongwa malunga namaxesha amane ngaphezu kweeposti zabo eziqhelekileyo."}, "how": {"en": "How the page plan works", "af": "Hoe die bladplan werk", "xh": "Isebenza njani le phakheji"}, "s1h": {"en": "Quick chat", "af": "Vinnige gesprek", "xh": "Incoko emfutshane"}, "s1p": {"en": "Tell us about your business, your customers and what you want more of.", "af": "Vertel ons van jou besigheid, jou kliënte en waarvan jy meer wil hê.", "xh": "Sixelele ngeshishini lakho, abathengi bakho nento ofuna yande."}, "s2h": {"en": "We draft the month", "af": "Ons stel die maand op", "xh": "Silungiselela inyanga"}, "s2p": {"en": "Four posts designed and written, in your colours.", "af": "Vier plasings ontwerp en geskryf, in jou kleure.", "xh": "Iiposti ezine eziyilweyo nezibhaliweyo, ngemibala yakho."}, "s3h": {"en": "You approve", "af": "Jy keur goed", "xh": "Wena uyavuma"}, "s3p": {"en": "Ask for changes until you're happy. Nothing goes out without your OK.", "af": "Vra vir veranderinge totdat jy tevrede is. Niks gaan uit sonder jou OK nie.", "xh": "Cela utshintsho ude wanelise. Akukho nto iphumayo ngaphandle kwemvume yakho."}, "s4h": {"en": "We post them", "af": "Ons plaas dit", "xh": "Siyazipapasha"}, "s4p": {"en": "Scheduled on Facebook and Instagram, and we keep an eye on how they do.", "af": "Geskeduleer op Facebook en Instagram, en ons hou dop hoe dit vaar.", "xh": "Zicwangciswe kuFacebook naseInstagram, kwaye siyalandelela ukuba zenza njani."}, "fch": {"en": "Free page check", "af": "Gratis bladkontrole", "xh": "Ukujongwa kwephepha simahla"}, "fcp": {"en": "Send us your Facebook page link and we'll reply with three practical ways to get more people engaging. No obligation.", "af": "Stuur vir ons jou Facebook-bladskakel en ons antwoord met drie praktiese maniere om meer mense betrokke te kry. Geen verpligting nie.", "xh": "Sithumelele ilinki yephepha lakho likaFacebook, size siphendule ngeendlela ezintathu eziluncedo zokwandisa abantu abathatha inxaxheba. Akukho sinyanzelo."}, "fcb": {"en": "Get my free page check", "af": "Kry my gratis bladkontrole", "xh": "Jonga iphepha lam simahla"}, "q1": {"en": "Is there a contract?", "af": "Is daar 'n kontrak?", "xh": "Ingaba ikhona ikhontrakthi?"}, "a1": {"en": "No. The plan runs month to month and you can cancel any time.", "af": "Nee. Die plan loop maand tot maand en jy kan enige tyd kanselleer.", "xh": "Hayi. Le phakheji iqhuba inyanga nenyanga kwaye ungayeka nanini na."}, "q2": {"en": "Who supplies the photos?", "af": "Wie verskaf die foto's?", "xh": "Ngubani onika iifoto?"}, "a2": {"en": "Send photos from your phone whenever you have them. If you don't, we design posts with graphics and text instead.", "af": "Stuur foto's van jou foon wanneer jy dit het. As jy nie het nie, ontwerp ons plasings met grafika en teks.", "xh": "Thumela iifoto ezivela kwifowuni yakho xa unazo. Ukuba akunazo, siyila iiposti ngemizobo nemibhalo."}, "q3": {"en": "How do I pay?", "af": "Hoe betaal ek?", "xh": "Ndihlawula njani?"}, "a3": {"en": "We send an invoice in rand each month. The monthly fee is paid in advance, and any extra posts are added to the next invoice.", "af": "Ons stuur elke maand 'n faktuur in rand. Die maandelikse fooi word vooruit betaal, en ekstra plasings word by die volgende faktuur gevoeg.", "xh": "Sithumela i-invoyisi ngeerandi inyanga nganye. Intlawulo yenyanga ihlawulwa kwangaphambili, kwaye iiposti ezongezelelweyo zongezwa kwi-invoyisi elandelayo."}, "q4": {"en": "Can I see the posts before they go out?", "af": "Kan ek die plasings sien voordat dit uitgaan?", "xh": "Ndingaziqala ndizibone iiposti ngaphambi kokuba ziphume?"}, "a4": {"en": "Always. Every post is sent to you for approval first.", "af": "Altyd. Elke plasing word eers vir jou goedkeuring gestuur.", "xh": "Rhoqo. Yonke iposti ithunyelwa kuwe kuqala ukuze uyivume."}, "smp": {"en": "Sample posts for a made-up bakery. Yours use your photos, colours and logo.", "af": "Voorbeeldplasings vir 'n denkbeeldige bakkery. Joune gebruik jou foto's, kleure en logo.", "xh": "Iiposti zomzekelo zebhaka engekhoyo. Ezakho zisebenzisa iifoto zakho, imibala yakho nelogo yakho."}};window.__CS={"en": ["a month, 4 posts included", "a month: R1,000 for 4 posts + {n} extra at R250"], "af": ["per maand, 4 plasings ingesluit", "per maand: R1,000 vir 4 plasings + {n} ekstra teen R250"], "xh": ["ngenyanga, iiposti ezi-4 zibandakanyiwe", "ngenyanga: R1,000 kwiiposti ezi-4 + {n} ezongezelelweyo nge-R250"]};
+{const bs=document.querySelectorAll('.lang button');const set=l=>{window.__L=l;document.querySelectorAll('#business [data-t]').forEach(e=>{const v=window.__T[e.dataset.t];if(v)e.textContent=v[l]});bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));document.getElementById('business').lang=l==='en'?'en-ZA':l;const n=document.getElementById('calcN');n&&n.dispatchEvent(new Event('input'));try{localStorage.setItem('fsLang',l)}catch(e){}};
+bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));try{const s=localStorage.getItem('fsLang');if(s&&s!=='en')set(s)}catch(e){}}
+{const c=document.getElementById('clock');const tick=()=>{try{c.textContent='It\u2019s '+new Intl.DateTimeFormat('en-ZA',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Johannesburg'}).format(new Date())+' in East London.'}catch(e){}};tick();setInterval(tick,30000);}
+
+{const img=document.getElementById('tryPhoto'),cv=document.getElementById('tryOut'),stage=document.getElementById('tryStage'),det=document.getElementById('tryDetail'),dv=document.getElementById('tryDetailVal'),file=document.getElementById('tryFile');
+const draw=()=>{if(!img.complete||!img.naturalWidth)return;const s=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);cv.width=w;cv.height=h;
+ const c=cv.getContext('2d',{willReadFrequently:true});const d=+det.value;
+ c.filter='grayscale(1)';c.drawImage(img,0,0,w,h);const g=c.getImageData(0,0,w,h);
+ c.filter='grayscale(1) invert(1) blur('+Math.max(1,(w/900)*(12-d))+'px)';c.drawImage(img,0,0,w,h);const b=c.getImageData(0,0,w,h);c.filter='none';
+ const gp=g.data,bp=b.data,gam=1.6+d*0.35;
+ for(let i=0;i<gp.length;i+=4){const base=gp[i],bl=bp[i];let v=bl>=255?255:Math.min(255,base*255/(255-bl));v=255*Math.pow(v/255,gam);v=v>245?255:v;gp[i]=gp[i+1]=gp[i+2]=v;gp[i+3]=255}
+ c.putImageData(g,0,0);const m=Math.max(3,Math.round(w/150));c.strokeStyle='#fff';c.lineWidth=m*2;c.strokeRect(0,0,w,h);stage.classList.remove('busy')};
+const run=()=>{stage.classList.add('busy');requestAnimationFrame(()=>setTimeout(draw,30))};
+img.addEventListener('load',run);if(img.complete)run();
+det.addEventListener('input',()=>{dv.textContent=det.value});det.addEventListener('change',run);
+file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;const u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u)};img.src=u;img.removeAttribute('width');img.removeAttribute('height');document.getElementById('tryStage').scrollIntoView({behavior:'smooth',block:'center'})});
+}
+
+{const n=document.getElementById('cvName'),jb=document.getElementById('cvJob'),pn=document.getElementById('pName'),pj=document.getElementById('pJob'),pm=document.getElementById('pMono'),paper=document.getElementById('paper');
+const up=()=>{const nm=n.value.trim()||'Thandi Mokoena';pn.textContent=nm;pj.textContent=(jb.value.trim()||'Retail supervisor').toUpperCase();pm.textContent=nm.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()};
+n.addEventListener('input',up);jb.addEventListener('input',up);
+document.querySelectorAll('.swatches button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatches button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');paper.style.setProperty('--c',b.dataset.c);paper.style.setProperty('--a',b.dataset.a)}));}
+
+{const n=document.getElementById('calcN'),nv=document.getElementById('calcNv'),t=document.getElementById('calcT'),s=document.getElementById('calcS'),go=document.getElementById('calcGo');
+const f=v=>'R'+v.toLocaleString('en-ZA').replace(/\u00a0|\s/g,',');
+const up=()=>{const k=+n.value,p=1000+(k-4)*250;nv.textContent=k;t.textContent=f(p);const cs=(window.__CS||{})[window.__L||'en']||['a month, 4 posts included','a month: R1,000 for 4 posts + {n} extra at R250'];s.textContent=k===4?cs[0]:cs[1].replace('{n}',k-4);go.href="https://wa.me/27836432445?text="+encodeURIComponent('Hi FrameSpring, I\u2019d like '+k+' Facebook posts a month ('+f(p)+'). Can we chat?')};
+n.addEventListener('input',up);up();}
+
+{const t=document.getElementById('galTrack'),step=()=>{const c=t.querySelector('.g-item');return c?c.getBoundingClientRect().width+18:300};
+document.getElementById('galPrev').addEventListener('click',()=>t.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('galNext').addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}));
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();t.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:-step(),behavior:'smooth'})}});}
+{const lb=document.getElementById('lb'),li=document.getElementById('lbImg');let last=null;
+const open=(src,alt)=>{last=document.activeElement;li.src=src;li.alt=alt||'';lb.hidden=false;lb.querySelector('.lb-x').focus()};
+const close=()=>{lb.hidden=true;li.src='';last&&last.focus()};
+document.querySelectorAll('.posts img,.gift-pics img,.pile img,.about img,.g-item img').forEach(im=>{im.classList.add('zoomable');im.tabIndex=0;im.setAttribute('role','button');
+ const go=e=>{if(e.type==='click'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();open(im.currentSrc||im.src,im.alt)}};im.addEventListener('click',go);im.addEventListener('keydown',go)});
+lb.addEventListener('click',e=>{if(e.target!==li)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});}
+
+{const b=document.querySelector('.menu-btn'),m=document.getElementById('mnav');b.addEventListener('click',()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o))});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded','false')}));}
+document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input');const set=()=>b.style.setProperty('--pos',r.value+'%');r.addEventListener('input',set);set();});
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b9641209a99245ac91d2b0f074dc37a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
