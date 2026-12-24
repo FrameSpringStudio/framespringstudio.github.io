@@ -249,7 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .buddy .say a{color:#0F6E78;font-weight:800;text-decoration:underline;text-underline-offset:2px;display:inline-block;margin-top:3px}
 .buddy .x{all:unset;position:absolute;right:6px;top:4px;width:22px;height:22px;display:grid;place-items:center;font:700 16px/1 system-ui;color:#5b6478;cursor:pointer;border-radius:50%}
 .buddy .x:hover,.buddy .x:focus-visible{background:#EEF0F4}
-.buddy .bye{position:absolute;left:-6px;top:-8px;width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid #15213B;font:700 12px/1 system-ui;color:#15213B;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}
+.buddy .bye{position:absolute;left:-14px;top:-14px;width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid #15213B;font:700 12px/1 system-ui;color:#15213B;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}
 .buddy:hover .bye,.buddy:focus-within .bye{opacity:1}
 .buddy .bd{transform-origin:100px 190px}
 .buddy.t-spin .bd{animation:bSpin .8s ease-in-out}
@@ -262,9 +262,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes bJump{0%,100%{transform:none}40%{transform:translateY(-38px)}70%{transform:translateY(4px) scaleY(.92)}}
 @keyframes bBoing{0%,100%{transform:none}20%{transform:scaleY(.7)}45%{transform:translateY(-26px) scaleY(1.15)}70%{transform:scaleY(.88)}}
 @keyframes bFlip{0%{transform:none}50%{transform:translateY(-44px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@media (hover:none){.buddy .bye{display:none}}
 @media (max-width:700px){.buddy{width:56px;left:12px;bottom:14px}.buddy .say{left:62px;bottom:34px;font-size:.82rem;max-width:calc(100vw - 150px)}}
 @media (prefers-reduced-motion:reduce){.buddy,.buddy .say{transition:none}.buddy .bd,.buddy .fk-wave{animation:none!important}}
 @media print{.buddy{display:none}}
+.buddy.follow{bottom:auto;top:0;left:0;will-change:transform;transition:opacity .4s}
+.buddy.follow .say{bottom:auto;top:-6px}
+.buddy .tilt{display:block;transition:transform .25s ease-out}
 </style>
 </head>
 <body>
@@ -806,10 +810,10 @@ document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input');co
 <script>try{if(Date.now()>Date.parse('2027-01-01T00:00:00+02:00'))document.querySelectorAll('.ldeal').forEach(e=>e.remove())}catch(e){}</script>
 <div class="buddy" id="buddy" aria-live="polite"><button class="fk" type="button" aria-label="Frankie, tap for a tip or a trick"></button><div class="say" id="bSay"><span id="bTxt"></span><button class="x" type="button" aria-label="Close tip">&times;</button></div><button class="bye" type="button" aria-label="Hide Frankie" title="Hide Frankie">&minus;</button></div>
 <script>
-(()=>{const B=document.getElementById('buddy');if(!B)return;let off=false;try{off=localStorage.getItem('fkOff')==='1'}catch(e){}if(off){B.remove();return}
+(()=>{const B=document.getElementById('buddy');if(!B)return;let off=false;try{localStorage.removeItem('fkOff');off=sessionStorage.getItem('fkOff')==='1'}catch(e){}if(off){B.remove();return}
 const src=document.querySelector('.mascot svg');if(!src){B.remove();return}
 const sv=src.cloneNode(true);sv.setAttribute('aria-hidden','true');sv.removeAttribute('role');sv.querySelectorAll('.fk-bob').forEach(g=>{g.classList.remove('fk-bob');g.classList.add('bd')});
-const btn=B.querySelector('.fk');btn.appendChild(sv);const eyes=sv.querySelector('.fk-eyes');const say=document.getElementById('bSay'),txt=document.getElementById('bTxt');
+const btn=B.querySelector('.fk');const tilt=document.createElement('span');tilt.className='tilt';tilt.appendChild(sv);btn.appendChild(tilt);const eyes=sv.querySelector('.fk-eyes');const say=document.getElementById('bSay'),txt=document.getElementById('bTxt');
 const sale=Date.now()<Date.parse('2027-01-01T00:00:00+02:00');
 const T={
 business:["Posting on the same days each week helps your followers know when to expect you.",'<a href="#business">See the page plan</a>'],
@@ -831,7 +835,7 @@ let cur=null,shown={},hideT=null,closed=false;
 const show=(h,ms)=>{txt.innerHTML=h;say.classList.add('show');clearTimeout(hideT);if(ms)hideT=setTimeout(()=>say.classList.remove('show'),ms)};
 const tip=id=>{const t=T[id];if(!t)return;show(t[0]+(t[1]?'<br>'+t[1]:''),9000)};
 say.querySelector('.x').onclick=e=>{e.stopPropagation();say.classList.remove('show');closed=true};
-B.querySelector('.bye').onclick=()=>{try{localStorage.setItem('fkOff','1')}catch(e){}B.classList.remove('on');setTimeout(()=>B.remove(),400)};
+B.querySelector('.bye').onclick=e=>{e.stopPropagation();try{sessionStorage.setItem('fkOff','1')}catch(e){}B.classList.remove('on');setTimeout(()=>B.remove(),400)};
 const tricks=['t-spin','t-jump','t-boing','t-wave','t-flip'];let ti=0,clicks=0;
 btn.onclick=()=>{clicks++;B.classList.remove(...tricks);void B.offsetWidth;B.classList.add(tricks[ti++%tricks.length]);
  wake();if(clicks===1){show("That was my spin. Tap again for another trick!",4000)}else if(cur&&T[cur]&&clicks%2===0){tip(cur)}else{show(["Ta-da!","Wheee!","Boing!","Did you see that?","I practise every night."][clicks%5],2500)}};
@@ -845,6 +849,22 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  B.classList.remove('hop');void B.offsetWidth;B.classList.add('hop');setTimeout(()=>tip(id),350)}),{rootMargin:'-45% 0px -45% 0px'});
 const foot=document.querySelector('footer');if(foot)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&B.classList.contains('on')&&!closed&&!shown.__end){shown.__end=1;B.classList.remove(...tricks);void B.offsetWidth;B.classList.add('t-wave');show("Thanks for visiting! See you soon.",5000)}}),{threshold:.3}).observe(foot);
 Object.keys(T).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+// follow the visitor: on wide screens Frankie floats in the empty side margin and drifts after the mouse
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let tx=0,ty=0,x=0,y=0,last=0,following=false;
+const gutter=()=>{const c=document.querySelector('.wrap,.container,main section > div');const w=c?c.getBoundingClientRect().left:0;return w};
+const fit=()=>{following=fine&&!rm&&innerWidth>=1180&&gutter()>=100;B.classList.toggle('follow',following);if(!following){B.style.transform='';}};
+fit();addEventListener('resize',fit);
+let my=innerHeight*0.6,mx=0;
+addEventListener('pointermove',e=>{my=e.clientY;mx=e.clientX},{passive:true});
+let sy=scrollY,sv2=0;addEventListener('scroll',()=>{sv2+=scrollY-sy;sy=scrollY},{passive:true});
+const step=t=>{if(following&&B.classList.contains('on')){const g=gutter();const bw=B.offsetWidth;
+ tx=Math.max(8,Math.min(g-bw-16,mx<g?mx-bw/2:g/2-bw/2));ty=Math.max(90,Math.min(innerHeight-bw*1.4-10,my-bw*0.6));
+ x+=(tx-x)*0.06;y+=(ty-y)*0.06;const vx=tx-x;B.style.transform=`translate(${x}px,${y}px)`;
+ tilt.style.transform=`rotate(${Math.max(-14,Math.min(14,vx*0.25))}deg)`}
+ else{const k=Math.max(-12,Math.min(12,sv2*0.15));tilt.style.transform=k?`rotate(${-k}deg) translateY(${Math.abs(k)*-0.6}px)`:'';}
+ sv2*=0.85;requestAnimationFrame(step)};
+if(!rm)requestAnimationFrame(step);
 })();
 </script>
 </body>
