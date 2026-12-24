@@ -840,7 +840,7 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!rm&&eyes)addEventListener('pointermove',e=>{if(!B.classList.contains('on'))return;const r=btn.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4);const d=Math.hypot(dx,dy)||1;const k=Math.min(1,d/300)*5;eyes.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`},{passive:true});
 // appear once the hero has scrolled away; hop and give a tip in each new section
 const hero=document.querySelector('.mascot');
-new IntersectionObserver(es=>es.forEach(e=>{B.classList.toggle('on',!e.isIntersecting);if(e.isIntersecting)say.classList.remove('show')}),{threshold:0}).observe(hero);
+new IntersectionObserver(es=>es.forEach(e=>{B.classList.toggle('on',!e.isIntersecting);if(e.isIntersecting){say.classList.remove('show')}else if(cur&&!shown[cur]&&!closed){shown[cur]=1;setTimeout(()=>tip(cur),500)}}),{threshold:0}).observe(hero);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(id===cur)return;cur=id;if(!B.classList.contains('on')||closed||shown[id])return;shown[id]=1;
  B.classList.remove('hop');void B.offsetWidth;B.classList.add('hop');setTimeout(()=>tip(id),350)}),{rootMargin:'-45% 0px -45% 0px'});
 const foot=document.querySelector('footer');if(foot)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&B.classList.contains('on')&&!closed&&!shown.__end){shown.__end=1;B.classList.remove(...tricks);void B.offsetWidth;B.classList.add('t-wave');show("Thanks for visiting! See you soon.",5000)}}),{threshold:.3}).observe(foot);
