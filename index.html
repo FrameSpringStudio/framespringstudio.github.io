@@ -98,6 +98,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.92);backdro
 .hero .lede{font-size:1.25rem}
 .where{display:inline-block;font-weight:700;font-size:.95rem;color:var(--teal);margin-bottom:22px}
 .pile{position:relative;height:540px}
+.mascot{position:absolute;right:2%;bottom:3%;width:140px;z-index:6;margin:0}
+.mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.mascot .bub{position:absolute;right:82%;top:-4px;background:#fff;border:2px solid var(--ink);border-radius:14px 14px 4px 14px;padding:7px 11px;font:700 .86rem/1.25 var(--body);white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.fk-bob{animation:fkbob 1.4s ease-in-out 3}
+@keyframes fkbob{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}60%{transform:translateY(-2px)}}
+.fk-wave{animation:fkwave 1.1s ease-in-out 4}
+@keyframes fkwave{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}60%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.fk-bob,.fk-wave{animation:none}}
+@media (max-width:900px){.mascot{width:92px;right:auto;left:0;bottom:0}.mascot .bub{font-size:.78rem;padding:5px 8px;right:auto;left:84%;border-radius:14px 14px 14px 4px}}
+
 .pile figure{position:absolute;margin:0;background:#fff}
 .pile .a{width:46%;left:2%;top:6%;transform:rotate(-5deg);z-index:2}
 .pile .b{width:40%;left:44%;top:0;transform:rotate(4deg);z-index:1}
@@ -266,7 +276,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </p>
       </div>
       <div class="pile" aria-label="Examples of our work">
-        <figure class="proof a"><img src="cv-after.webp" alt="A redesigned CV for a retail supervisor" width="760" height="1075"><figcaption>CV redesign</figcaption></figure>
+        <div class="mascot"><svg class="frankie" viewBox="0 0 200 210" role="img" aria-label="Frankie, the FrameSpring mascot">
+<ellipse cx="100" cy="200" rx="46" ry="6" fill="#15213B" opacity=".12"/>
+<g class="fk-bob">
+<path d="M78 150 q22 -8 44 0 q-22 8 -44 0 M78 163 q22 -8 44 0 q-22 8 -44 0 M78 176 q22 -8 44 0 q-22 8 -44 0" fill="none" stroke="#0F6E78" stroke-width="6" stroke-linecap="round"/>
+<rect x="72" y="182" width="56" height="12" rx="6" fill="#15213B"/>
+<rect x="38" y="30" width="124" height="112" rx="18" fill="#15213B"/>
+<rect x="50" y="42" width="100" height="88" rx="10" fill="#F7F7F4"/>
+<path d="M44 36 h10 M44 36 v10 M156 36 h-10 M156 36 v10 M44 136 h10 M44 136 v-10 M156 136 h-10 M156 136 v-10" stroke="#F0A830" stroke-width="3" stroke-linecap="round"/>
+
+<g class="fk-eyes"><circle cx="80" cy="82" r="9" fill="#15213B"/><circle cx="120" cy="82" r="9" fill="#15213B"/><circle cx="83" cy="79" r="3" fill="#fff"/><circle cx="123" cy="79" r="3" fill="#fff"/></g>
+<path d="M84 104 q16 14 32 0" fill="none" stroke="#15213B" stroke-width="5" stroke-linecap="round"/>
+<circle cx="66" cy="100" r="6.5" fill="#F0A830" opacity=".5"/><circle cx="134" cy="100" r="6.5" fill="#F0A830" opacity=".5"/>
+<path d="M100 30 q-8 -5 0 -9 q8 -4 0 -9" fill="none" stroke="#0F6E78" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="9" r="6" fill="#F0A830"/>
+<g class="fk-wave" style="transform-origin:40px 96px"><path d="M40 96 q-22 -6 -26 -34" stroke="#15213B" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="14" cy="58" r="7" fill="#15213B"/></g><path d="M162 96 q18 -6 22 -26" stroke="#15213B" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="rotate(-35 184 66)"><rect x="176" y="40" width="12" height="40" fill="#F0A830"/><path d="M176 80 l6 12 l6 -12z" fill="#F4D3A6"/><path d="M180 88 l2 4 l2 -4z" fill="#15213B"/><rect x="176" y="34" width="12" height="7" rx="2" fill="#E9785B"/></g>
+</g></svg><span class="bub">Hi, I&rsquo;m Frankie!</span></div>
+      <figure class="proof a"><img src="cv-after.webp" alt="A redesigned CV for a retail supervisor" width="760" height="1075"><figcaption>CV redesign</figcaption></figure>
         <figure class="proof b"><img src="post-3.webp" alt="A Facebook post for a bakery's party platter" width="560" height="700"></figure>
         <figure class="proof c"><img src="colour-couple.webp" alt="A photo of a couple turned into a colouring page" width="640" height="960"><figcaption>Photo to colouring page</figcaption></figure>
         <figure class="proof d"><img src="signs-sa.webp" alt="First and last day of school signs" width="900" height="675"></figure>
