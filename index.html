@@ -237,6 +237,35 @@ section{padding:96px 0}
 footer{padding:28px 0;font-size:.9rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
+<style id="buddy-css">
+.buddy{position:fixed;left:18px;bottom:18px;z-index:40;width:74px;opacity:0;transform:translateY(30px) scale(.8);transition:opacity .4s,transform .4s;pointer-events:none}
+.buddy.on{opacity:1;transform:none;pointer-events:auto}
+.buddy button.fk{all:unset;cursor:pointer;display:block;width:100%}
+.buddy button.fk:focus-visible{outline:3px solid var(--gold,#F0A830);outline-offset:4px;border-radius:12px}
+.buddy svg{display:block;width:100%;height:auto;overflow:visible}
+.buddy .fk-eyes{transition:transform .12s ease-out}
+.buddy .say{position:absolute;left:84px;bottom:46px;width:max-content;max-width:min(280px,62vw);background:#fff;border:2px solid #15213B;border-radius:14px 14px 14px 4px;padding:9px 30px 9px 12px;font:600 .88rem/1.35 var(--body,system-ui);color:#15213B;box-shadow:0 10px 24px -12px rgba(21,33,59,.5);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.buddy .say.show{opacity:1;transform:none;pointer-events:auto}
+.buddy .say a{color:#0F6E78;font-weight:800;text-decoration:underline;text-underline-offset:2px;display:inline-block;margin-top:3px}
+.buddy .x{all:unset;position:absolute;right:6px;top:4px;width:22px;height:22px;display:grid;place-items:center;font:700 16px/1 system-ui;color:#5b6478;cursor:pointer;border-radius:50%}
+.buddy .x:hover,.buddy .x:focus-visible{background:#EEF0F4}
+.buddy .bye{position:absolute;left:-6px;top:-8px;width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid #15213B;font:700 12px/1 system-ui;color:#15213B;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}
+.buddy:hover .bye,.buddy:focus-within .bye{opacity:1}
+.buddy .bd{transform-origin:100px 190px}
+.buddy.t-spin .bd{animation:bSpin .8s ease-in-out}
+.buddy.t-jump .bd{animation:bJump .7s cubic-bezier(.3,1.6,.5,1)}
+.buddy.t-boing .bd{animation:bBoing .9s ease-in-out}
+.buddy.t-wave .fk-wave{animation:fkwave .5s ease-in-out 3}
+.buddy.t-flip .bd{animation:bFlip .9s ease-in-out}
+.buddy.hop .bd{animation:bJump .5s ease-out}
+@keyframes bSpin{to{transform:rotate(360deg)}}
+@keyframes bJump{0%,100%{transform:none}40%{transform:translateY(-38px)}70%{transform:translateY(4px) scaleY(.92)}}
+@keyframes bBoing{0%,100%{transform:none}20%{transform:scaleY(.7)}45%{transform:translateY(-26px) scaleY(1.15)}70%{transform:scaleY(.88)}}
+@keyframes bFlip{0%{transform:none}50%{transform:translateY(-44px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@media (max-width:700px){.buddy{width:56px;left:12px;bottom:14px}.buddy .say{left:62px;bottom:34px;font-size:.82rem;max-width:calc(100vw - 150px)}}
+@media (prefers-reduced-motion:reduce){.buddy,.buddy .say{transition:none}.buddy .bd,.buddy .fk-wave{animation:none!important}}
+@media print{.buddy{display:none}}
+</style>
 </head>
 <body>
 
@@ -775,5 +804,48 @@ document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input');co
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b9641209a99245ac91d2b0f074dc37a7"}'></script><!-- End Cloudflare Web Analytics -->
 <script>try{if(Date.now()>Date.parse('2027-01-01T00:00:00+02:00'))document.querySelectorAll('.ldeal').forEach(e=>e.remove())}catch(e){}</script>
+<div class="buddy" id="buddy" aria-live="polite"><button class="fk" type="button" aria-label="Frankie, tap for a tip or a trick"></button><div class="say" id="bSay"><span id="bTxt"></span><button class="x" type="button" aria-label="Close tip">&times;</button></div><button class="bye" type="button" aria-label="Hide Frankie" title="Hide Frankie">&minus;</button></div>
+<script>
+(()=>{const B=document.getElementById('buddy');if(!B)return;let off=false;try{off=localStorage.getItem('fkOff')==='1'}catch(e){}if(off){B.remove();return}
+const src=document.querySelector('.mascot svg');if(!src){B.remove();return}
+const sv=src.cloneNode(true);sv.setAttribute('aria-hidden','true');sv.removeAttribute('role');sv.querySelectorAll('.fk-bob').forEach(g=>{g.classList.remove('fk-bob');g.classList.add('bd')});
+const btn=B.querySelector('.fk');btn.appendChild(sv);const eyes=sv.querySelector('.fk-eyes');const say=document.getElementById('bSay'),txt=document.getElementById('bTxt');
+const sale=Date.now()<Date.parse('2027-01-01T00:00:00+02:00');
+const T={
+business:["Posting on the same days each week helps your followers know when to expect you.",'<a href="#business">See the page plan</a>'],
+cv:["Keep your CV to one or two pages. Put your most recent job first.",'<a href="#live-cv">Try the free CV builder</a>'],
+try:["Type your own details in the box and watch the CV build itself.",null],
+gift:["Close-up photos with clear faces make the best colouring pages.",'<a href="#gift">See how it works</a>'],
+shop:[sale?"Launch sale: 60% off everything in the shop until 31 December.":"Printables download straight after you pay. Print as many as you need.",'<a href="https://payhip.com/FrameSpringStudio">Open the shop</a>'],
+free:["These tools are free to use. No sign-up needed.",null],
+guides:["Short guides with practical tips. Pick one and I'll wait here.",null],
+about:["This is Justin, the person behind FrameSpring Studio.",null],
+contact:["Got a question? Send a WhatsApp and Justin will get back to you.",'<a href="https://wa.me/27836432445">WhatsApp us</a>']};
+// doze off when nobody's around, wake up on any movement
+let idleT=null,asleep=false;const zz=document.createElementNS('http://www.w3.org/2000/svg','text');zz.setAttribute('x','150');zz.setAttribute('y','30');zz.setAttribute('font-size','28');zz.setAttribute('font-weight','800');zz.setAttribute('fill','#0F6E78');zz.textContent='z z';zz.style.opacity='0';zz.style.transition='opacity .4s';sv.appendChild(zz);
+const eyeOpen=eyes?eyes.innerHTML:'';
+const sleep=()=>{if(!B.classList.contains('on')||asleep)return;asleep=true;if(eyes)eyes.innerHTML='<path d="M71 84 q9 6 18 0 M111 84 q9 6 18 0" stroke="#15213B" stroke-width="5" fill="none" stroke-linecap="round"/>';zz.style.opacity='1'};
+const wake=()=>{clearTimeout(idleT);idleT=setTimeout(sleep,30000);if(!asleep)return;asleep=false;if(eyes)eyes.innerHTML=eyeOpen;zz.style.opacity='0'};
+['pointermove','scroll','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
+let cur=null,shown={},hideT=null,closed=false;
+const show=(h,ms)=>{txt.innerHTML=h;say.classList.add('show');clearTimeout(hideT);if(ms)hideT=setTimeout(()=>say.classList.remove('show'),ms)};
+const tip=id=>{const t=T[id];if(!t)return;show(t[0]+(t[1]?'<br>'+t[1]:''),9000)};
+say.querySelector('.x').onclick=e=>{e.stopPropagation();say.classList.remove('show');closed=true};
+B.querySelector('.bye').onclick=()=>{try{localStorage.setItem('fkOff','1')}catch(e){}B.classList.remove('on');setTimeout(()=>B.remove(),400)};
+const tricks=['t-spin','t-jump','t-boing','t-wave','t-flip'];let ti=0,clicks=0;
+btn.onclick=()=>{clicks++;B.classList.remove(...tricks);void B.offsetWidth;B.classList.add(tricks[ti++%tricks.length]);
+ wake();if(clicks===1){show("That was my spin. Tap again for another trick!",4000)}else if(cur&&T[cur]&&clicks%2===0){tip(cur)}else{show(["Ta-da!","Wheee!","Boing!","Did you see that?","I practise every night."][clicks%5],2500)}};
+// eyes follow the pointer
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm&&eyes)addEventListener('pointermove',e=>{if(!B.classList.contains('on'))return;const r=btn.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4);const d=Math.hypot(dx,dy)||1;const k=Math.min(1,d/300)*5;eyes.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`},{passive:true});
+// appear once the hero has scrolled away; hop and give a tip in each new section
+const hero=document.querySelector('.mascot');
+new IntersectionObserver(es=>es.forEach(e=>{B.classList.toggle('on',!e.isIntersecting);if(e.isIntersecting)say.classList.remove('show')}),{threshold:0}).observe(hero);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(id===cur)return;cur=id;if(!B.classList.contains('on')||closed||shown[id])return;shown[id]=1;
+ B.classList.remove('hop');void B.offsetWidth;B.classList.add('hop');setTimeout(()=>tip(id),350)}),{rootMargin:'-45% 0px -45% 0px'});
+const foot=document.querySelector('footer');if(foot)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&B.classList.contains('on')&&!closed&&!shown.__end){shown.__end=1;B.classList.remove(...tricks);void B.offsetWidth;B.classList.add('t-wave');show("Thanks for visiting! See you soon.",5000)}}),{threshold:.3}).observe(foot);
+Object.keys(T).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+})();
+</script>
 </body>
 </html>
