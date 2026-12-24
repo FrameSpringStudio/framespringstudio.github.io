@@ -247,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .buddy .say{position:absolute;left:84px;bottom:46px;width:max-content;max-width:min(280px,62vw);background:#fff;border:2px solid #15213B;border-radius:14px 14px 14px 4px;padding:9px 30px 9px 12px;font:600 .88rem/1.35 var(--body,system-ui);color:#15213B;box-shadow:0 10px 24px -12px rgba(21,33,59,.5);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .buddy .say.show{opacity:1;transform:none;pointer-events:auto}
 .buddy .say a{color:#0F6E78;font-weight:800;text-decoration:underline;text-underline-offset:2px;display:inline-block;margin-top:3px}
-.buddy .x{all:unset;position:absolute;right:6px;top:4px;width:22px;height:22px;display:grid;place-items:center;font:700 16px/1 system-ui;color:#5b6478;cursor:pointer;border-radius:50%}
+.buddy .x{all:unset;position:absolute;right:4px;top:3px;width:28px;height:28px;display:grid;place-items:center;font:700 16px/1 system-ui;color:#5b6478;cursor:pointer;border-radius:50%}
 .buddy .x:hover,.buddy .x:focus-visible{background:#EEF0F4}
 .buddy .bye{position:absolute;left:-14px;top:-14px;width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid #15213B;font:700 12px/1 system-ui;color:#15213B;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}
 .buddy:hover .bye,.buddy:focus-within .bye{opacity:1}
@@ -257,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .buddy.t-boing .bd{animation:bBoing .9s ease-in-out}
 .buddy.t-wave .fk-wave{animation:fkwave .5s ease-in-out 3}
 .buddy.t-flip .bd{animation:bFlip .9s ease-in-out}
-.buddy.hop .bd{animation:bJump .5s ease-out}
+.buddy.hop:not([class*=' t-']) .bd{animation:bJump .5s ease-out}
 @keyframes bSpin{to{transform:rotate(360deg)}}
 @keyframes bJump{0%,100%{transform:none}40%{transform:translateY(-38px)}70%{transform:translateY(4px) scaleY(.92)}}
 @keyframes bBoing{0%,100%{transform:none}20%{transform:scaleY(.7)}45%{transform:translateY(-26px) scaleY(1.15)}70%{transform:scaleY(.88)}}
@@ -836,8 +836,8 @@ const show=(h,ms)=>{txt.innerHTML=h;say.classList.add('show');clearTimeout(hideT
 const tip=id=>{const t=T[id];if(!t)return;show(t[0]+(t[1]?'<br>'+t[1]:''),9000)};
 say.querySelector('.x').onclick=e=>{e.stopPropagation();say.classList.remove('show');closed=true};
 B.querySelector('.bye').onclick=e=>{e.stopPropagation();try{sessionStorage.setItem('fkOff','1')}catch(e){}B.classList.remove('on');setTimeout(()=>B.remove(),400)};
-const tricks=['t-spin','t-jump','t-boing','t-wave','t-flip'];let ti=0,clicks=0;
-btn.onclick=()=>{clicks++;B.classList.remove(...tricks);void B.offsetWidth;B.classList.add(tricks[ti++%tricks.length]);
+const tricks=['t-spin','t-jump','t-boing','t-wave','t-flip'];sv.addEventListener('animationend',()=>B.classList.remove('hop',...tricks));let ti=0,clicks=0;
+btn.onclick=()=>{clicks++;B.classList.remove('hop',...tricks);void B.offsetWidth;B.classList.add(tricks[ti++%tricks.length]);
  wake();if(clicks===1){show("That was my spin. Tap again for another trick!",4000)}else if(cur&&T[cur]&&clicks%2===0){tip(cur)}else{show(["Ta-da!","Wheee!","Boing!","Did you see that?","I practise every night."][clicks%5],2500)}};
 // eyes follow the pointer
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -858,11 +858,12 @@ fit();addEventListener('resize',fit);
 let my=innerHeight*0.6,mx=0;
 addEventListener('pointermove',e=>{my=e.clientY;mx=e.clientX},{passive:true});
 let sy=scrollY,sv2=0;addEventListener('scroll',()=>{sv2+=scrollY-sy;sy=scrollY},{passive:true});
-const step=t=>{if(following&&B.classList.contains('on')){const g=gutter();const bw=B.offsetWidth;
+const near=()=>{const pad=70;const r1=btn.getBoundingClientRect();let L=r1.left,T=r1.top,R=r1.right,Bt=r1.bottom;if(say.classList.contains('show')){const r2=say.getBoundingClientRect();L=Math.min(L,r2.left);T=Math.min(T,r2.top);R=Math.max(R,r2.right);Bt=Math.max(Bt,r2.bottom)}return mx>L-pad&&mx<R+pad&&my>T-pad&&my<Bt+pad};
+const step=t=>{if(following&&B.classList.contains('on')&&!near()){const g=gutter();const bw=B.offsetWidth;
  tx=Math.max(8,Math.min(g-bw-16,mx<g?mx-bw/2:g/2-bw/2));ty=Math.max(90,Math.min(innerHeight-bw*1.4-10,my-bw*0.6));
  x+=(tx-x)*0.06;y+=(ty-y)*0.06;const vx=tx-x;B.style.transform=`translate(${x}px,${y}px)`;
  tilt.style.transform=`rotate(${Math.max(-14,Math.min(14,vx*0.25))}deg)`}
- else{const k=Math.max(-12,Math.min(12,sv2*0.15));tilt.style.transform=k?`rotate(${-k}deg) translateY(${Math.abs(k)*-0.6}px)`:'';}
+ else if(!following){const k=Math.max(-12,Math.min(12,sv2*0.15));tilt.style.transform=k?`rotate(${-k}deg) translateY(${Math.abs(k)*-0.6}px)`:'';}
  sv2*=0.85;requestAnimationFrame(step)};
 if(!rm)requestAnimationFrame(step);
 })();
