@@ -203,9 +203,12 @@ section{padding:96px 0}
 .item .go{font-weight:700;color:var(--teal);font-size:.95rem}
 .i-wide{grid-column:span 7}.i-tall{grid-column:span 5;grid-row:span 2}
 .i-third{grid-column:span 4}
+.i-five{grid-column:span 5}
+.i-five .im{aspect-ratio:8/7}
 .i-wide .im{aspect-ratio:16/10}.i-third .im{aspect-ratio:4/3}
 .i-tall .im{flex:1;min-height:300px;position:relative}.i-tall .im img{position:absolute;inset:0}
-@media (max-width:900px){.shop{grid-template-columns:1fr 1fr}.i-wide,.i-tall,.i-third{grid-column:span 2;grid-row:auto}.i-tall .im{aspect-ratio:4/5;flex:none}}
+@media (max-width:900px){.shop{grid-template-columns:1fr 1fr}.i-wide,.i-tall,.i-third,.i-five{grid-column:span 2;grid-row:auto}
+.i-five .im{aspect-ratio:4/3}.i-tall .im{aspect-ratio:4/5;flex:none}}
 @media (min-width:600px) and (max-width:900px){.i-third{grid-column:span 1}}
 
 /* free + data */
@@ -648,7 +651,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div>
         <h2>Printables</h2>
         <p class="lede">Instant downloads, bought from all over the world. Print at home or at a print shop.</p>
-        <span class="deal ldeal">Launch sale: 60% off everything here until 31 December. Sale prices show on each product page.</span>
+        <span class="deal ldeal">Launch sale: 60% off our printables until 31 December. Sale prices show on each product page.</span>
       </div>
       <a class="btn btn-line" href="https://payhip.com/FrameSpringStudio">See all 20+ in the shop</a>
     </div>
@@ -662,6 +665,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a class="item i-third" href="https://payhip.com/b/V5a0I"><div class="im"><img src="teacher.webp" alt="The 2027 Teacher Planner: cover, a dated weekly lesson plan and the January calendar on a tablet" loading="lazy" width="900" height="756"></div><div class="tx"><h3>2027 Teacher Planner</h3><p>104 pages with tappable tabs: 53 dated weekly lesson plans, attendance, gradebooks and class records. Print or tablet.</p><div class="row"><span class="price">$6.95 <span class="zar">(about R115)</span></span><span class="go">View planner</span></div></div></a>
       <a class="item i-third" href="https://payhip.com/b/rme3O"><div class="im"><img src="budget.webp" alt="The 2027 Budget Planner: cover, January budget and the January review on a tablet" loading="lazy" width="900" height="756"></div><div class="tx"><h3>2027 Budget Planner</h3><p>52 pages with tappable tabs: monthly budgets, spending logs, bills, savings and debt. Any currency, print or tablet.</p><div class="row"><span class="price">$5.95 <span class="zar">(about R99)</span></span><span class="go">View planner</span></div></div></a>
       <a class="item i-third" href="https://payhip.com/b/1iTl9"><div class="im"><img src="valentines.webp" alt="Valentine's printables: cards, love coupons, gift tags and jar labels" loading="lazy" width="900" height="756"></div><div class="tx"><h3>Valentine's printables</h3><p>20 pages: 6 cards, 16 classroom valentines for kids, love coupons, date-night ideas and question cards.</p><div class="row"><span class="price">$4.95 <span class="zar">(about R82)</span></span><span class="go">View pack</span></div></div></a>
+      <a class="item i-wide" href="https://www.amazon.com/dp/B0HXSW87NP" rel="noopener"><div class="im"><img src="book-life-of-the-party.webp" alt="Life of the Party adult colouring book paperback: cover and two inside designs" loading="lazy" width="1120" height="700"></div><div class="tx"><h3>Now on Amazon: Life of the Party colouring book</h3><p>Our first paperback. 16 single-sided designs for grown-ups: fashion, cocktails, travel, game night and more. 8.5 &times; 11 in, printed and shipped by Amazon.</p><div class="row"><span class="price">$9.99 on Amazon</span><span class="go">View on Amazon</span></div></div></a>
+      <a class="item i-five" href="https://payhip.com/b/SdWYC"><div class="im"><img src="home-reset.webp" alt="Home Reset 2027 printable cleaning planner: cover, declutter challenge, weekly schedule and chore chart" loading="lazy" width="800" height="700"></div><div class="tx"><h3>Home Reset 2027 cleaning planner</h3><p>20 pages: a 30-day declutter challenge, weekly cleaning schedule and family chore chart.</p><div class="row"><span class="price">$4.95 <span class="zar">(about R82)</span></span><span class="go">View planner</span></div></div></a>
     </div>
     <p class="freebies"><span>Try one free:</span> <a href="https://payhip.com/b/aVrgB">Christmas gift tags</a> <a href="https://payhip.com/b/20BEN">Sight word worksheets</a></p>
     <style>.freebies{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-weight:600}.freebies a{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--teal)}.freebies a:hover{border-color:var(--teal)}</style>
