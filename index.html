@@ -579,6 +579,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .detail{display:flex;align-items:center;gap:12px;margin-top:22px;color:#C7CCDA;font-size:.95rem}
   .detail input{accent-color:var(--gold);width:180px}
   .try-note{margin-top:18px;font-size:.9rem;color:#9AA3B8}
+  .try-frame #tryOut{display:none}.try-stage.own .try-frame #tryOut{display:block}.try-stage.own #tryLine{display:none}
+  .detail[hidden]{display:none}.try-badge{position:absolute;top:12px;right:12px;z-index:3;background:rgba(21,33,59,.85);color:#fff;font-weight:700;font-size:.78rem;padding:6px 12px;border-radius:999px;pointer-events:none}
+  .try-badge .own-t{display:none}.try-stage.own .try-badge .own-t{display:inline}.try-stage.own .try-badge .smp-t{display:none}
+  .free-sample{margin-top:26px;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px}
+  .free-sample p{margin:0;color:#DDE2EE;font-size:.95rem}.free-sample strong{color:#fff;display:block;font-size:1.05rem;margin-bottom:2px}
+  .free-sample .btn{white-space:nowrap;background:#25D366;color:#0B2B17}
+  @media (max-width:600px){.free-sample{flex-direction:column;align-items:flex-start}}
   .try-busy{position:absolute;inset:0;display:none;place-items:center;background:rgba(21,33,59,.55);color:#fff;font-weight:700}
   .try-stage.busy .try-busy{display:grid}
   @media (max-width:900px){.try-grid{grid-template-columns:1fr;gap:36px}}
@@ -586,19 +593,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap try-grid">
     <div>
       <h2>Try it with your own photo.</h2>
-      <p class="lede">Pick a photo and watch it turn into a colouring page in a few seconds. Drag the slider to compare.</p>
+      <p class="lede">Drag the slider to see a real page from our photo colouring books. Then try your own photo for a quick preview.</p>
       <div class="try-controls">
         <input type="file" id="tryFile" accept="image/*">
         <label for="tryFile" class="btn btn-gold">Choose a photo</label>
         <a class="btn btn-line" style="color:var(--paper)" href="https://payhip.com/b/5GIys">Order the full book</a>
       </div>
-      <div class="detail"><label for="tryDetail">Detail</label><input type="range" id="tryDetail" min="1" max="10" value="5"><span id="tryDetailVal">5</span></div>
-      <p class="try-note">Your photo stays on your phone or computer. Nothing is uploaded. This is a quick preview: in the real book, every page is redrawn as clean line art.</p>
+      <div class="detail" id="tryDetailWrap" hidden><label for="tryDetail">Detail</label><input type="range" id="tryDetail" min="1" max="10" value="5"><span id="tryDetailVal">5</span></div>
+      <p class="try-note">The sample is a real page from our books. Try your own photo for a quick rough preview: it stays on your phone and nothing is uploaded. In your book, every page is redrawn properly like the sample.</p>
+      <div class="free-sample"><p><strong>Want to see your photo done properly?</strong>Send us one photo on WhatsApp and we'll send back a free sample page.</p><a class="btn" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20a%20free%20sample%20colouring%20page%20from%20my%20photo.%20Here%20it%20is%3A" rel="noopener">Get a free sample page</a></div>
     </div>
     <div class="try-stage" id="tryStage">
       <div class="try-frame ba" style="--pos:50%">
         <img id="tryPhoto" src="try-sample.webp" alt="The photo before" width="512" height="683">
-        <canvas id="tryOut" class="over" aria-label="The colouring page made from the photo"></canvas>
+        <img id="tryLine" class="over" src="try-line.webp" alt="The same photo redrawn as a colouring page" width="1024" height="1366">
+        <canvas id="tryOut" class="over" aria-label="A rough colouring preview of your photo"></canvas>
+        <span class="try-badge"><span class="smp-t">Real book page</span><span class="own-t">Rough preview</span></span>
         <span class="ba-line"></span>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the photo and the colouring page">
         <span class="ba-knob"></span>
@@ -833,9 +843,9 @@ const draw=()=>{if(!img.complete||!img.naturalWidth)return;const s=Math.min(1,90
  for(let i=0,j=0;j<N;i+=4,j++){const v=o[j]<12?18:o[j];gp[i]=gp[i+1]=gp[i+2]=v;gp[i+3]=255}
  c.putImageData(g,0,0);const m=Math.max(3,Math.round(w/150));c.strokeStyle='#fff';c.lineWidth=m*2;c.strokeRect(0,0,w,h);stage.classList.remove('busy')};
 const run=()=>{stage.classList.add('busy');requestAnimationFrame(()=>setTimeout(draw,30))};
-img.addEventListener('load',run);if(img.complete)run();
+let own=false;img.addEventListener('load',()=>{if(own)run()});
 det.addEventListener('input',()=>{dv.textContent=det.value});det.addEventListener('change',run);
-file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;const u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u)};img.src=u;img.removeAttribute('width');img.removeAttribute('height');document.getElementById('tryStage').scrollIntoView({behavior:'smooth',block:'center'})});
+file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;own=true;stage.classList.add('own');document.getElementById('tryDetailWrap').hidden=false;const u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u)};img.src=u;img.removeAttribute('width');img.removeAttribute('height');document.getElementById('tryStage').scrollIntoView({behavior:'smooth',block:'center'})});
 }
 
 {const n=document.getElementById('cvName'),jb=document.getElementById('cvJob'),pn=document.getElementById('pName'),pj=document.getElementById('pJob'),pm=document.getElementById('pMono'),paper=document.getElementById('paper');
