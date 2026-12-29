@@ -819,13 +819,17 @@ bs.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.l);if(b.closest('.hl
 {const img=document.getElementById('tryPhoto'),cv=document.getElementById('tryOut'),stage=document.getElementById('tryStage'),det=document.getElementById('tryDetail'),dv=document.getElementById('tryDetailVal'),file=document.getElementById('tryFile');
 const draw=()=>{if(!img.complete||!img.naturalWidth)return;const s=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);cv.width=w;cv.height=h;
  const c=cv.getContext('2d',{willReadFrequently:true});const d=+det.value;
- c.filter='grayscale(1) blur('+(0.8*w/512)+'px)';c.drawImage(img,0,0,w,h);const g=c.getImageData(0,0,w,h);
- c.filter='grayscale(1) invert(1) blur('+Math.max(1,(w/900)*(12-d))+'px)';c.drawImage(img,0,0,w,h);const b=c.getImageData(0,0,w,h);c.filter='none';
- const gp=g.data,bp=b.data,gam=1.6+d*0.35,N=w*h,v8=new Float32Array(N),lo=115,hi=205;
- for(let i=0,j=0;j<N;i+=4,j++){const base=gp[i],bl=bp[i];let v=bl>=255?255:Math.min(255,base*255/(255-bl));v=255*Math.pow(v/255,gam);v=v<=lo?0:v>=hi?255:255*(v-lo)/(hi-lo);v8[j]=v}
+ const k=w/512;c.filter='grayscale(1) blur('+(0.8*k)+'px)';c.drawImage(img,0,0,w,h);const g=c.getImageData(0,0,w,h);
+ c.filter='grayscale(1) invert(1) blur('+(k*(9-d*0.5))+'px)';c.drawImage(img,0,0,w,h);const b=c.getImageData(0,0,w,h);c.filter='none';
+ const gp=g.data,bp=b.data,N=w*h,v8=new Float32Array(N),hist=new Uint32Array(256);
+ for(let i=0,j=0;j<N;i+=4,j++){const base=gp[i],bl=bp[i];let v=bl>=255?255:Math.min(255,base*255/(255-bl));v=255*Math.pow(v/255,2.2);v8[j]=v;hist[v|0]++}
+ // pick the ink level from the photo itself, so every Detail setting (1-10) and every photo gives bold lines
+ const target=N*(0.05+d*0.009);let acc=0,q=0;for(;q<255;q++){acc+=hist[q];if(acc>=target)break}
+ const lo=Math.max(0,q*0.7),hi=Math.min(252,q+28);
+ for(let j=0;j<N;j++){const v=v8[j];v8[j]=v<=lo?0:v>=hi?255:255*(v-lo)/(hi-lo)}
  // bold lines like our printed pages: take the darkest neighbour (thickens every line)
- const r=Math.max(1,Math.round(w/512)),o=new Float32Array(N);
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=255;for(let dy=-r;dy<=r;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-r;dx<=r;dx++){const xx=x+dx;if(xx<0||xx>=w||dx*dx+dy*dy>r*r)continue;const q=v8[yy*w+xx];if(q<m)m=q}}o[y*w+x]=m}
+ const r=Math.max(1,Math.round(k)),o=new Float32Array(N);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=255;for(let dy=-r;dy<=r;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-r;dx<=r;dx++){const xx=x+dx;if(xx<0||xx>=w||dx*dx+dy*dy>r*r)continue;const z=v8[yy*w+xx];if(z<m)m=z}}o[y*w+x]=m}
  for(let i=0,j=0;j<N;i+=4,j++){const v=o[j]<12?18:o[j];gp[i]=gp[i+1]=gp[i+2]=v;gp[i+3]=255}
  c.putImageData(g,0,0);const m=Math.max(3,Math.round(w/150));c.strokeStyle='#fff';c.lineWidth=m*2;c.strokeRect(0,0,w,h);stage.classList.remove('busy')};
 const run=()=>{stage.classList.add('busy');requestAnimationFrame(()=>setTimeout(draw,30))};
