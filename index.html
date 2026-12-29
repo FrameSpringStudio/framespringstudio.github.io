@@ -285,7 +285,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <ul>
       <li><a href="#business">For business</a></li>
       <li><a href="#cv">CVs</a></li>
-      <li><a href="#try">Try it</a></li>
       <li><a href="#gift">Colouring gifts</a></li>
       <li><a href="#books">Books</a></li>
       <li><a href="#shop">Printables</a></li>
@@ -297,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button></span>
   </div>
   <nav id="mnav" class="mnav" aria-label="Sections" hidden>
-    <a href="#business">For business</a><a href="#cv">CVs</a><a href="#try">Try it with your photo</a><a href="#gift">Colouring gifts</a><a href="#books">Books</a><a href="#shop">Printables</a><a href="#free">Free tools</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#business">For business</a><a href="#cv">CVs</a><a href="#gift">Colouring gifts</a><a href="#books">Books</a><a href="#shop">Printables</a><a href="#free">Free tools</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -562,63 +561,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="try" class="try">
-  <style>
-  .try{background:var(--ink);color:var(--paper);padding:88px 0}
-  .try-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
-  .try .lede{color:#C7CCDA}
-  .try-stage{position:relative;max-width:520px;margin:0 auto;width:100%}
-  .try-frame{position:relative;overflow:hidden;background:#fff;border-radius:6px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
-  .try-frame canvas,.try-frame img{display:block;width:100%;height:auto}
-  .try-frame .over{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--pos,50%))}
-  .try-frame .ba-line{background:var(--gold)}
-  .try-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
-  .try-controls label.btn{cursor:pointer}
-  .try-controls input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
-  .try-controls input[type=file]:focus-visible+label{outline:3px solid var(--gold);outline-offset:3px}
-  .detail{display:flex;align-items:center;gap:12px;margin-top:22px;color:#C7CCDA;font-size:.95rem}
-  .detail input{accent-color:var(--gold);width:180px}
-  .try-note{margin-top:18px;font-size:.9rem;color:#9AA3B8}
-  .try-frame #tryOut{display:none}.try-stage.own .try-frame #tryOut{display:block}.try-stage.own #tryLine{display:none}
-  .detail[hidden]{display:none}.try-badge{position:absolute;top:12px;right:12px;z-index:3;background:rgba(21,33,59,.85);color:#fff;font-weight:700;font-size:.78rem;padding:6px 12px;border-radius:999px;pointer-events:none}
-  .try-badge .own-t{display:none}.try-stage.own .try-badge .own-t{display:inline}.try-stage.own .try-badge .smp-t{display:none}
-  .free-sample{margin-top:26px;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px}
-  .free-sample p{margin:0;color:#DDE2EE;font-size:.95rem}.free-sample strong{color:#fff;display:block;font-size:1.05rem;margin-bottom:2px}
-  .free-sample .btn{white-space:nowrap;background:#25D366;color:#0B2B17}
-  @media (max-width:1180px){.free-sample{flex-direction:column;align-items:flex-start}}
-  .try-busy{position:absolute;inset:0;display:none;place-items:center;background:rgba(21,33,59,.55);color:#fff;font-weight:700}
-  .try-stage.busy .try-busy{display:grid}
-  @media (max-width:900px){.try-grid{grid-template-columns:1fr;gap:36px}}
-  </style>
-  <div class="wrap try-grid">
-    <div>
-      <h2>Try it with your own photo.</h2>
-      <p class="lede">Drag the slider to see a real page from our photo colouring books. Then try your own photo for a quick preview.</p>
-      <div class="try-controls">
-        <input type="file" id="tryFile" accept="image/*">
-        <label for="tryFile" class="btn btn-gold">Choose a photo</label>
-        <a class="btn btn-line" style="color:var(--paper)" href="https://payhip.com/b/5GIys">Order the full book</a>
-      </div>
-      <div class="detail" id="tryDetailWrap" hidden><label for="tryDetail">Detail</label><input type="range" id="tryDetail" min="1" max="10" value="5"><span id="tryDetailVal">5</span></div>
-      <p class="try-note">The sample is a real page from our books. Try your own photo for a quick rough preview: it stays on your phone and nothing is uploaded. In your book, every page is redrawn properly like the sample.</p>
-      <div class="free-sample"><p><strong>Want to see your photo done properly?</strong>Send us one photo on WhatsApp and we'll send back a free sample page.</p><a class="btn" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20a%20free%20sample%20colouring%20page%20from%20my%20photo.%20Here%20it%20is%3A" rel="noopener">Get a free sample page</a></div>
-    </div>
-    <div class="try-stage" id="tryStage">
-      <div class="try-frame ba" style="--pos:50%">
-        <img id="tryPhoto" src="try-sample.webp" alt="The photo before" width="512" height="683">
-        <img id="tryLine" class="over" src="try-line.webp" alt="The same photo redrawn as a colouring page" width="1024" height="1366">
-        <canvas id="tryOut" class="over" aria-label="A rough colouring preview of your photo"></canvas>
-        <span class="try-badge"><span class="smp-t">Real book page</span><span class="own-t">Rough preview</span></span>
-        <span class="ba-line"></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the photo and the colouring page">
-        <span class="ba-knob"></span>
-      </div>
-      <div class="try-busy">Drawing your page...</div>
-      <div class="ba-tags"><span style="color:#C7CCDA">Photo</span><span style="color:var(--gold)">Colouring page</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="gift" class="gift">
   <div class="wrap gift-grid">
     <div>
@@ -633,6 +575,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn btn-ink" href="https://payhip.com/b/5GIys">Order the book</a>
         <span class="price">From $8 <span class="zar">(about R130)</span></span>
       </p>
+      <div class="free-sample"><p><strong>Not sure yet? Get a free sample page.</strong>Send us one photo on WhatsApp and we'll send it back as a colouring page.</p><a class="btn" href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20a%20free%20sample%20colouring%20page%20from%20my%20photo.%20Here%20it%20is%3A" rel="noopener">Get a free sample page</a></div><style>.free-sample{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}.free-sample p{margin:0;color:var(--muted);font-size:.95rem}.free-sample strong{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:2px}.free-sample .btn{background:#25D366;color:#0B2B17}</style>
     </div>
     <div class="gift-pics">
       <div class="proof"><img src="colour-couple.webp" alt="A beach photo of a couple beside the colouring page made from it" width="640" height="960" loading="lazy"></div>
@@ -826,27 +769,7 @@ window.__L='en';window.__T={"h": {"en": "Your Facebook page, handled.", "af": "J
 bs.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.l);if(b.closest('.hlang')&&b.dataset.l!=='en')document.getElementById('business').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));try{const s=localStorage.getItem('fsLang');if(s&&s!=='en')set(s)}catch(e){}}
 {const c=document.getElementById('clock');const tick=()=>{try{c.textContent='It\u2019s '+new Intl.DateTimeFormat('en-ZA',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Johannesburg'}).format(new Date())+' in East London.'}catch(e){}};tick();setInterval(tick,30000);}
 
-{const img=document.getElementById('tryPhoto'),cv=document.getElementById('tryOut'),stage=document.getElementById('tryStage'),det=document.getElementById('tryDetail'),dv=document.getElementById('tryDetailVal'),file=document.getElementById('tryFile');
-const draw=()=>{if(!img.complete||!img.naturalWidth)return;const s=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);cv.width=w;cv.height=h;
- const c=cv.getContext('2d',{willReadFrequently:true});const d=+det.value;
- const k=w/512;c.filter='grayscale(1) blur('+(0.8*k)+'px)';c.drawImage(img,0,0,w,h);const g=c.getImageData(0,0,w,h);
- c.filter='grayscale(1) invert(1) blur('+(k*(9-d*0.5))+'px)';c.drawImage(img,0,0,w,h);const b=c.getImageData(0,0,w,h);c.filter='none';
- const gp=g.data,bp=b.data,N=w*h,v8=new Float32Array(N),hist=new Uint32Array(256);
- for(let i=0,j=0;j<N;i+=4,j++){const base=gp[i],bl=bp[i];let v=bl>=255?255:Math.min(255,base*255/(255-bl));v=255*Math.pow(v/255,2.2);v8[j]=v;hist[v|0]++}
- // pick the ink level from the photo itself, so every Detail setting (1-10) and every photo gives bold lines
- const target=N*(0.05+d*0.009);let acc=0,q=0;for(;q<255;q++){acc+=hist[q];if(acc>=target)break}
- const lo=Math.max(0,q*0.7),hi=Math.min(252,q+28);
- for(let j=0;j<N;j++){const v=v8[j];v8[j]=v<=lo?0:v>=hi?255:255*(v-lo)/(hi-lo)}
- // bold lines like our printed pages: take the darkest neighbour (thickens every line)
- const r=Math.max(1,Math.round(k)),o=new Float32Array(N);
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=255;for(let dy=-r;dy<=r;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-r;dx<=r;dx++){const xx=x+dx;if(xx<0||xx>=w||dx*dx+dy*dy>r*r)continue;const z=v8[yy*w+xx];if(z<m)m=z}}o[y*w+x]=m}
- for(let i=0,j=0;j<N;i+=4,j++){const v=o[j]<12?18:o[j];gp[i]=gp[i+1]=gp[i+2]=v;gp[i+3]=255}
- c.putImageData(g,0,0);const m=Math.max(3,Math.round(w/150));c.strokeStyle='#fff';c.lineWidth=m*2;c.strokeRect(0,0,w,h);stage.classList.remove('busy')};
-const run=()=>{stage.classList.add('busy');requestAnimationFrame(()=>setTimeout(draw,30))};
-let own=false;img.addEventListener('load',()=>{if(own)run()});
-det.addEventListener('input',()=>{dv.textContent=det.value});det.addEventListener('change',run);
-file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;own=true;stage.classList.add('own');document.getElementById('tryDetailWrap').hidden=false;const u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u)};img.src=u;img.removeAttribute('width');img.removeAttribute('height');document.getElementById('tryStage').scrollIntoView({behavior:'smooth',block:'center'})});
-}
+
 
 {const n=document.getElementById('cvName'),jb=document.getElementById('cvJob'),pn=document.getElementById('pName'),pj=document.getElementById('pJob'),pm=document.getElementById('pMono'),paper=document.getElementById('paper');
 const up=()=>{const nm=n.value.trim()||'Thandi Mokoena';pn.textContent=nm;pj.textContent=(jb.value.trim()||'Retail supervisor').toUpperCase();pm.textContent=nm.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()};
@@ -885,7 +808,6 @@ const T={
 business:["Posting on the same days each week helps your followers know when to expect you.",'<a href="#business">See the page plan</a>'],
 cv:["Keep your CV to one or two pages. Put your most recent job first.",'<a href="#live-cv">Try the free CV builder</a>'],
 "live-cv":["Type your own details in the box and watch the CV build itself.",null],
-try:["Drag the slider to see a real page. Want yours? Get a free sample page on WhatsApp.",'<a href="https://wa.me/27836432445?text=Hi%20FrameSpring%2C%20I%27d%20like%20a%20free%20sample%20colouring%20page%20from%20my%20photo.%20Here%20it%20is%3A">Get a free sample</a>'],
 books:["Our books are real paperbacks, printed and delivered by Amazon.",'<a href="#books">See the books</a>'],
 gift:["Close-up photos with clear faces make the best colouring pages.",'<a href="#gift">See how it works</a>'],
 shop:[sale?"Launch sale: 60% off our printables until 31 December. Amazon books are not included.":"Printables download straight after you pay. Print as many as you need.",'<a href="https://payhip.com/FrameSpringStudio">Open the shop</a>'],
